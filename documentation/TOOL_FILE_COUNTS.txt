@@ -1,0 +1,144 @@
+    36 auto-solvers/Arkav10/Crypto/2+10/solve.py
+    36 auto-solvers/Arkav10/Crypto/Breathing Exercise/solve.py
+    36 auto-solvers/Arkav10/Crypto/Sage 101/solve.py
+    36 auto-solvers/Arkav10/Crypto/Weird Format/solve.py
+    36 auto-solvers/Arkav10/Crypto/additionnnnnnnnnnnnn/solve.py
+    36 auto-solvers/Arkav10/Crypto/does_it_curve/solve.py
+    36 auto-solvers/Arkav10/Crypto/hades/solve.py
+    36 auto-solvers/Arkav10/Crypto/one-by-one/solve.py
+    36 auto-solvers/Arkav10/Crypto/walk in a park/solve.py
+    36 auto-solvers/Arkav10/Forensics/Bzip2 of Death/solve.py
+    36 auto-solvers/Arkav10/Forensics/KDM/solve.py
+    36 auto-solvers/Arkav10/Forensics/Lollipop/solve.py
+    36 auto-solvers/Arkav10/Forensics/Missing/solve.py
+    36 auto-solvers/Arkav10/Forensics/Trail/solve.py
+    36 auto-solvers/Arkav10/Forensics/can this love be translated/solve.py
+    36 auto-solvers/Arkav10/Forensics/confession/solve.py
+    36 auto-solvers/Arkav10/Forensics/tolong mo/solve.py
+    36 auto-solvers/Arkav10/Forensics/where am i/solve.py
+    36 auto-solvers/Arkav10/Misc/Abstract Art/solve.py
+    36 auto-solvers/Arkav10/Misc/BabyETH/solve.py
+    36 auto-solvers/Arkav10/Misc/Beat Frendy/solve.py
+    36 auto-solvers/Arkav10/Misc/Minji Anak UNPAD/solve.py
+    36 auto-solvers/Arkav10/Misc/jhyo/solve.py
+    36 auto-solvers/Arkav10/Misc/k4-coin/solve.py
+    36 auto-solvers/Arkav10/Misc/karbit-dilarang-masuk/solve.py
+    36 auto-solvers/Arkav10/Misc/karma/solve.py
+    36 auto-solvers/Arkav10/Misc/qed/solve.py
+    36 auto-solvers/Arkav10/Pwn/BaaS/solve.py
+    36 auto-solvers/Arkav10/Pwn/Fortune's Tale/solve.py
+    36 auto-solvers/Arkav10/Pwn/KV/solve.py
+    36 auto-solvers/Arkav10/Pwn/Kata-kata hari ini/solve.py
+    36 auto-solvers/Arkav10/Pwn/Maumau DX/solve.py
+    36 auto-solvers/Arkav10/Pwn/Perpusnas/solve.py
+    36 auto-solvers/Arkav10/Pwn/WWW 0/solve.py
+    36 auto-solvers/Arkav10/Pwn/all-yours/solve.py
+    36 auto-solvers/Arkav10/Pwn/lolcrypto/solve.py
+    36 auto-solvers/Arkav10/Pwn/no-idea-book/solve.py
+    36 auto-solvers/Arkav10/Reverse/ChizuruRansomware/solve.py
+    36 auto-solvers/Arkav10/Reverse/Context-Free Groom/solve.py
+    36 auto-solvers/Arkav10/Reverse/Deadliner/solve.py
+    37 auto-solvers/Arkav10/Reverse/Flag Seeker/solve.py
+    36 auto-solvers/Arkav10/Reverse/My Little Computer/solve.py
+    36 auto-solvers/Arkav10/Reverse/NeuralCipher/solve.py
+    36 auto-solvers/Arkav10/Reverse/Pyrev/solve.py
+    36 auto-solvers/Arkav10/Reverse/Wibu/solve.py
+    36 auto-solvers/Arkav10/Reverse/hebatkamubud/solve.py
+    36 auto-solvers/Arkav10/Reverse/him/solve.py
+    36 auto-solvers/Arkav10/Reverse/umapyoi/solve.py
+    36 auto-solvers/Arkav10/Web/Arkafckdia/solve.py
+    36 auto-solvers/Arkav10/Web/Beta Token/solve.py
+    36 auto-solvers/Arkav10/Web/Calculator of Special People/solve.py
+    36 auto-solvers/Arkav10/Web/CrappyPolls/solve.py
+    36 auto-solvers/Arkav10/Web/PrevCloud/solve.py
+    36 auto-solvers/Arkav10/Web/TabTabiTab/solve.py
+    36 auto-solvers/Arkav10/Web/dead-end/solve.py
+    36 auto-solvers/Arkav10/Web/hallucinate/solve.py
+    36 auto-solvers/Arkav10/Web/natnetnote/solve.py
+    36 auto-solvers/Arkav10/Web/savior/solve.py
+    36 auto-solvers/Arkav7/Crypto/nothink/solve.py
+    36 auto-solvers/Arkav7/Crypto/optimusprime/solve.py
+    36 auto-solvers/Arkav7/Crypto/qratz2048/solve.py
+    36 auto-solvers/Arkav7/Crypto/re;union/solve.py
+    36 auto-solvers/Arkav7/Forensics/I Did A Thing/solve.py
+    36 auto-solvers/Arkav7/Forensics/It's me/solve.py
+    36 auto-solvers/Arkav7/Forensics/KawaiiMetal/solve.py
+    36 auto-solvers/Arkav7/Misc/Sad and Lonely Bot/solve.py
+    36 auto-solvers/Arkav7/Misc/isekai/solve.py
+    36 auto-solvers/Arkav7/Misc/osint1/solve.py
+    36 auto-solvers/Arkav7/Pwn/Echo in the Forest/solve.py
+    36 auto-solvers/Arkav7/Pwn/How to Eat Life/solve.py
+    36 auto-solvers/Arkav7/Pwn/cells/solve.py
+    36 auto-solvers/Arkav7/Pwn/lovewhisper/solve.py
+    36 auto-solvers/Arkav7/Reverse/Arcadevidia/solve.py
+    36 auto-solvers/Arkav7/Reverse/Oncle Jazz/solve.py
+    36 auto-solvers/Arkav7/Reverse/Welcome Despair/solve.py
+    36 auto-solvers/Arkav7/Web/TarotCards/solve.py
+    36 auto-solvers/Arkav7/Web/calculator-inator/solve.py
+    36 auto-solvers/Arkav7/Web/linkedout/solve.py
+    36 auto-solvers/Arkav9/Crypto/--python/solve.py
+    36 auto-solvers/Arkav9/Crypto/2+10/solve.py
+    36 auto-solvers/Arkav9/Crypto/Breathing Exercise/solve.py
+    36 auto-solvers/Arkav9/Crypto/Sage 101/solve.py
+    36 auto-solvers/Arkav9/Crypto/Weird Format/solve.py
+    36 auto-solvers/Arkav9/Crypto/guess god/solve.py
+    36 auto-solvers/Arkav9/Crypto/lebaran/solve.py
+    36 auto-solvers/Arkav9/Crypto/oLLLama 9.0/solve.py
+    36 auto-solvers/Arkav9/Forensics/Assesment/solve.py
+    36 auto-solvers/Arkav9/Forensics/Bzip2 of Death/solve.py
+    36 auto-solvers/Arkav9/Forensics/Cropped/solve.py
+    36 auto-solvers/Arkav9/Forensics/Farewell/solve.py
+    36 auto-solvers/Arkav9/Forensics/Lollipop/solve.py
+    36 auto-solvers/Arkav9/Forensics/Missing/solve.py
+    36 auto-solvers/Arkav9/Forensics/Trail/solve.py
+    36 auto-solvers/Arkav9/Misc/Abstract Art/solve.py
+    36 auto-solvers/Arkav9/Misc/BabyETH/solve.py
+    36 auto-solvers/Arkav9/Misc/Beat Frendy/solve.py
+    36 auto-solvers/Arkav9/Misc/Minji Anak UNPAD/solve.py
+    36 auto-solvers/Arkav9/Misc/Nutrijail Ular/solve.py
+    36 auto-solvers/Arkav9/Misc/The 1000th Regrexor/solve.py
+    36 auto-solvers/Arkav9/Misc/chovid-locker/solve.py
+    36 auto-solvers/Arkav9/Misc/zzz/solve.py
+    36 auto-solvers/Arkav9/Pwn/Fortune's Tale/solve.py
+    36 auto-solvers/Arkav9/Pwn/Impossible Roulette/solve.py
+    36 auto-solvers/Arkav9/Pwn/KV/solve.py
+    36 auto-solvers/Arkav9/Pwn/Kata-kata hari ini/solve.py
+    36 auto-solvers/Arkav9/Pwn/WWW 0/solve.py
+    36 auto-solvers/Arkav9/Pwn/pewpewpew/solve.py
+    36 auto-solvers/Arkav9/Reverse/Changing Star/solve.py
+    36 auto-solvers/Arkav9/Reverse/ChizuruRansomware/solve.py
+    37 auto-solvers/Arkav9/Reverse/Flag Seeker/solve.py
+    36 auto-solvers/Arkav9/Reverse/Lost from Light/solve.py
+    36 auto-solvers/Arkav9/Reverse/Pyrev/solve.py
+    36 auto-solvers/Arkav9/Reverse/Wibu/solve.py
+    36 auto-solvers/Arkav9/Web/Arkafckdia/solve.py
+    36 auto-solvers/Arkav9/Web/Beta Token/solve.py
+    36 auto-solvers/Arkav9/Web/Calculator of Special People v2/solve.py
+    36 auto-solvers/Arkav9/Web/Calculator of Special People/solve.py
+    36 auto-solvers/Arkav9/Web/Magic Shop/solve.py
+    36 auto-solvers/Arkav9/Web/Old But Gold/solve.py
+    36 auto-solvers/Arkav9/Web/TabTabiTab/solve.py
+    21 auto-solvers/extract_archive_flags.py
+   128 ctf-toolkit/binary_strings.py
+     1 ctf-toolkit/crypto/__init__.py
+   170 ctf-toolkit/crypto/encoding_chain.py
+   191 ctf-toolkit/crypto/prng_crack.py
+   216 ctf-toolkit/crypto/rsa_attacks.py
+   159 ctf-toolkit/crypto/xor_cracker.py
+    39 ctf-toolkit/encoding_helper.py
+    84 ctf-toolkit/flag_finder.py
+     1 ctf-toolkit/forensics/__init__.py
+   156 ctf-toolkit/forensics/binwalk_summary.py
+   161 ctf-toolkit/forensics/pcap_hints.py
+   151 ctf-toolkit/forensics/steg_detect.py
+     1 ctf-toolkit/pwn/__init__.py
+   166 ctf-toolkit/pwn/checksec_summary.py
+   165 ctf-toolkit/pwn/static_binary_report.py
+    30 ctf-toolkit/test_tools.py
+     6 ctf-toolkit/tests/conftest.py
+   184 ctf-toolkit/tests/test_offline_toolkit.py
+     1 ctf-toolkit/web/__init__.py
+   159 ctf-toolkit/web/local_tree_inventory.py
+   154 ctf-toolkit/web/sqli_extract.py
+   181 ctf-toolkit/web/template_source_audit.py
+  6847 total

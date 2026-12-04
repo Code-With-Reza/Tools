@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: CrappyPolls
+    restart: on-failure
+    # environment:
+        # DJANGO_SECRET_KEY: <redacted>
+        # FLAG: <redacted>
+        # SECRET_1: <redacted>
+        # SECRET_2: <redacted>
+        # SECRET_3: <redacted>
+        # SECRET_4: <redacted>
+    ports:
+      - "8137:8137"

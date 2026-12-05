@@ -1,6 +1,6 @@
 # Challenge Inventory
 
-Inventoried **120 challenge directories** across three archives. File counts are recursive and include nested files and extracted attachments. The artifact column lists non-text files detected by `file` under distribution/extraction paths (including ELF/PE, media, and compressed artifacts).
+Inventoried **121 challenge directories** across three archives, including the recovered hidden `Delusion`. File counts are recursive and include nested files and extracted attachments. The artifact column lists non-text files detected by `file` under distribution/extraction paths (including ELF/PE, media, and compressed artifacts).
 
 ## Archive totals
 
@@ -8,7 +8,7 @@ Inventoried **120 challenge directories** across three archives. File counts are
 |---|---:|
 | Arkav7 | 20 |
 | Arkav9 | 42 |
-| Arkav10 | 58 |
+| Arkav10 | 59 |
 
 ## Per-challenge inventory
 
@@ -25,6 +25,11 @@ Inventoried **120 challenge directories** across three archives. File counts are
 ### Arkav10 / Crypto / Breathing Exercise
 - Directory: `Arkav10/ProbsetCTFArkav10-main/warmups/cryptography/Breathing Exercise/`
 - Files: 8
+- Binary/non-text artifacts under distribution/extraction paths: none detected
+
+### Arkav10 / Crypto / Delusion
+- Directory: `Arkav10/ProbsetCTFArkav10-main/quals/Crypto/Delusion/`
+- Files: 10
 - Binary/non-text artifacts under distribution/extraction paths: none detected
 
 ### Arkav10 / Crypto / does_it_curve

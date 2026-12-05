@@ -1,50 +1,90 @@
 # him
 
-Run the shipped solver against the ELF.  It reads the symbols `bytecode`, `reward` and `reward_len`, XORs the bytecode with 0x55, decodes the randomized opcodes, and solves the mangled-byte constraints with z3.
+**Archive / Category:** Arkav10 / Reverse
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Reverse/him/`
+**Tools needed:** python3, pwntools, z3
+
+## 1. Challenge at a glance
+
+A small ELF embeds an obfuscated stack-machine bytecode and an encrypted reward
+blob. The program checks an input byte by byte. The goal is to decode the VM and
+recover the input that satisfies every check.
+
+## 2. Files provided
+
+| File | Type | What it is |
+|---|---|---|
+| `challenge.yml` | YAML | metadata |
+| `dist/him_extracted/him` | ELF | unstripped target with `bytecode`, `reward`, `reward_len` |
+| `solver/solver.py` | Python | shipped z3 solver |
+
+## 3. Triage / first look
+
+```bash
+file him
+readelf -sW him | grep -E "bytecode|reward"
+strings -a him | grep -i arkav
+```
+
+The symbols are present, so the solver can read the blobs directly without
+reverse-engineering the loader.
+
+## 4. Vulnerability analysis
+
+Two layers protect the opcodes. The whole bytecode is XORed with a global key
+`0x55`. Inside the stream, a *morph* opcode XORs a run of following bytes with a
+key, and a *time-bomb* opcode XORs four bytes with `0xCC`. A decoder that undoes
+only the outer XOR sees garbage. After decoding, the VM pushes input characters,
+applies reversible arithmetic, and compares against targets; z3 solves the
+resulting byte constraints.
+
+## 5. Solution — step by step
+
+```bash
+python3 "auto-solvers/Arkav10/Reverse/him/solve.py"
+```
 
 Real output:
-```
+
+```text
 [*] Loading Binary: ./him
 [*] Detected Reward Length: 52 bytes
 [*] Extracting Constraints from 44 VM ops...
+[*] Applying Heuristic: 52 bytes must be Printable ASCII...
 [*] Solving...
+
 [+] FLAG FOUND: ARKAV{C4nn07_5p311_h1ur4_m1h473_w17h0u7_H1M}
 ```
-## Detailed derivation
 
-`him` ships as a small ELF with two data symbols, `bytecode` and `reward`, plus a
-length symbol.  The bytecode is obfuscated by XOR with a global key, and the
-opcodes are further hidden by a morphing step that XORs a run of bytes with a key.
-The program also stores an encrypted reward blob.  The solver reads the symbols
-from the ELF, XORs the bytecode with `0x55`, decodes the opcodes, and applies the
-same transformations in reverse.
+The wrapper changes into the directory containing the extracted binary and runs
+the shipped solver, which expects `./him`.
 
-The opcode stream is a small stack machine.  It pushes input characters, checks
-them against target values, performs reversible arithmetic, jumps over no-op
-regions, and uses a time-bomb-like XOR to hide a run of check instructions.  The
-important part is that the checks are not all in plaintext: some are encoded by a
-morph operation that XORs the following bytes with a key, and others are encoded
-by a time-bomb operation that XORs four bytes with `0xCC`.  The decoder must
-handle both before extracting constraints.
+## 6. Why it works (the learning)
 
-After decoding, the constraints relate input bytes to target values.  The solver
-uses z3 to solve them, and also uses the encrypted reward blob as a printable
-ASCII heuristic.  The reward blob is decrypted with the target bytes as a key, so
-the same constraints that determine the flag also determine whether the reward is
-readable.  This is a strong consistency check: a wrong solution produces
-non-printable reward bytes.
+Obfuscation layers are independent: the outer XOR, the morph operation, and the
+time-bomb each only hide a run of bytes. Once each transform is reversed, the
+remaining program is a simple constraint system. The encrypted reward blob is a
+second check: it decrypts to printable text only for the correct input, so a
+wrong z3 model is rejected.
 
-The recovered flag was
-`ARKAV{C4nn07_5p311_h1ur4_m1h473_w17h0u7_H1M}`.  The solver output was:
-`[*] Detected Reward Length: 52 bytes`, `[*] Extracting Constraints from 44 VM
-ops...`, `[+] FLAG FOUND: ...`.
+## 7. How to solve a similar challenge next time
 
-The important boundary is that the flag is recovered from the binary's encrypted
-bytecode and reward, not from the source file.  The source contains the flag
-literal, but the solver does not read it.  The binary is the artifact, and the
-solution is a combination of static extraction and constraint solving.  The
-solver is reproducible with the installed z3 and pwntools.  One caveat is that
-the solver's symbol lookup depends on the unstripped ELF; a stripped build would
-need a different entry point.  The challenge is a good example of layered
-obfuscation where each layer is simple but the combination requires careful
-decoding.
+- Read unstripped symbols first; data blobs are often exported.
+- Identify every in-stream transform (XOR key, length-prefixed morph, byte-run
+  time bomb) before disassembling opcodes.
+- Model comparisons as z3 constraints and add printable-ASCII bounds.
+- Use a secondary encrypted blob as a correctness oracle.
+
+## 8. Flag
+
+```text
+ARKAV{C4nn07_5p311_h1ur4_m1h473_w17h0u7_H1M}
+```
+
+Proof: `[+] FLAG FOUND` from the shipped solver run by
+`auto-solvers/Arkav10/Reverse/him/solve.py`.
+
+## 9. Reference writeups
+
+- Local archive only; the shipped solver is the reference implementation.

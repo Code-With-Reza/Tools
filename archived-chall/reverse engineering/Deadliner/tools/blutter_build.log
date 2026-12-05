@@ -1,0 +1,738 @@
+-- Configuring done (8.7s)
+-- Generating done (0.9s)
+-- Build files have been written to: C:/Users/Anugrah/AppData/Local/Temp/blutter/build/dartvm3.10.7_android_arm64
+[1/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\bytecode_reader.cc.obj
+[2/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_comments.cc.obj
+[3/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\base64.cc.obj
+[4/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher_arm.cc.obj
+[5/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher_riscv.cc.obj
+[6/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_arm.cc.obj
+[7/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher_ia32.cc.obj
+[8/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_observers.cc.obj
+[9/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher_x64.cc.obj
+[10/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_ia32.cc.obj
+[11/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_riscv.cc.obj
+[12/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_x64.cc.obj
+[13/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_arm64.cc.obj
+[14/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\constants_kbc.cc.obj
+[15/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpu_arm.cc.obj
+[16/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpu_ia32.cc.obj
+[17/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpu_riscv.cc.obj
+[18/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpu_x64.cc.obj
+[19/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpu_arm64.cc.obj
+[20/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuinfo_android.cc.obj
+[21/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuinfo_fuchsia.cc.obj
+[22/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuid.cc.obj
+[23/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuinfo_linux.cc.obj
+[24/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuinfo_macos.cc.obj
+[25/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\cpuinfo_win.cc.obj
+[26/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\datastream.cc.obj
+[27/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger_arm.cc.obj
+[28/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\bit_vector.cc.obj
+[29/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger_ia32.cc.obj
+[30/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\allocation.cc.obj
+[31/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dart_api_state.cc.obj
+[32/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\deferred_objects.cc.obj
+[33/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\deopt_instructions.cc.obj
+[34/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger_riscv.cc.obj
+[35/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger_x64.cc.obj
+[36/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dispatch_table.cc.obj
+[37/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\double_conversion.cc.obj
+[38/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dwarf.cc.obj
+[39/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\experimental_features.cc.obj
+[40/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\elf.cc.obj
+[41/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dart_entry.cc.obj
+[42/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\exceptions.cc.obj
+[43/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dart.cc.obj
+[44/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\flags.cc.obj
+[45/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\gdb_helpers.cc.obj
+[46/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\handles.cc.obj
+[47/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions_arm.cc.obj
+[48/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\field_table.cc.obj
+[49/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\image_snapshot.cc.obj
+[50/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\ffi_callback_metadata.cc.obj
+[51/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions_ia32.cc.obj
+[52/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions_riscv.cc.obj
+[53/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions_x64.cc.obj
+[54/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions.cc.obj
+[55/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\interpreter.cc.obj
+[56/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger.cc.obj
+[57/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher.cc.obj
+[58/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\kernel.cc.obj
+[59/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\kernel_binary.cc.obj
+[60/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\kernel_loader.cc.obj
+[61/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\line_starts_reader.cc.obj
+[62/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\json_stream.cc.obj
+[63/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\json_writer.cc.obj
+[64/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\isolate_reload.cc.obj
+[65/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\mach_o.cc.obj
+[66/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\kernel_isolate.cc.obj
+[67/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\lockers.cc.obj
+[68/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\memory_region.cc.obj
+[69/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\log.cc.obj
+[70/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\bitmap.cc.obj
+[71/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\canonical_tables.cc.obj
+[72/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_descriptors.cc.obj
+[73/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\longjump.cc.obj
+[74/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\microtask_mirror_queues.cc.obj
+[75/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\debugger_arm64.cc.obj
+[76/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\code_patcher_arm64.cc.obj
+[77/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\native_symbol_posix.cc.obj
+[78/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\native_symbol_win.cc.obj
+[79/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_graph.cc.obj
+[80/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\bss_relocs.cc.obj
+[81/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\class_table.cc.obj
+[82/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\instructions_arm64.cc.obj
+[83/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\closure_functions_cache.cc.obj
+[84/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\class_finalizer.cc.obj
+[85/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os.cc.obj
+[86/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_android.cc.obj
+[87/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\megamorphic_cache_table.cc.obj
+[88/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\message.cc.obj
+[89/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_store.cc.obj
+[90/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\bootstrap_natives.cc.obj
+[91/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_macos.cc.obj
+[92/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_absl.cc.obj
+[93/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_android.cc.obj
+[94/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_fuchsia.cc.obj
+[95/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_linux.cc.obj
+[96/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\isolate.cc.obj
+[97/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_macos.cc.obj
+[98/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_fuchsia.cc.obj
+[99/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_linux.cc.obj
+[100/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread.cc.obj
+[101/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\proccpuinfo.cc.obj
+[102/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_graph_copy.cc.obj
+[103/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\program_visitor.cc.obj
+[104/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_thread_win.cc.obj
+[105/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_service.cc.obj
+[106/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\metrics.cc.obj
+[107/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\profiler.cc.obj
+[108/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\native_message_handler.cc.obj
+[109/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\app_snapshot.cc.obj
+[110/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\port.cc.obj
+[111/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\random.cc.obj
+[112/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\scopes.cc.obj
+[113/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_reload.cc.obj
+[114/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\native_entry.cc.obj
+[115/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\signal_handler_android.cc.obj
+[116/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\service_event.cc.obj
+[117/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\pending_deopts.cc.obj
+[118/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\signal_handler_fuchsia.cc.obj
+[119/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\signal_handler_win.cc.obj
+[120/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\signal_handler_linux.cc.obj
+[121/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\parser.cc.obj
+[122/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\signal_handler_macos.cc.obj
+[123/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\simulator_arm.cc.obj
+[124/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\simulator_riscv.cc.obj
+[125/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\service_isolate.cc.obj
+[126/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\message_handler.cc.obj
+[127/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\simulator_x64.cc.obj
+[128/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\so_writer.cc.obj
+[129/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\source_report.cc.obj
+[130/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\service.cc.obj
+[131/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\snapshot.cc.obj
+[132/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\reverse_pc_lookup_cache.cc.obj
+[133/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter.cc.obj
+[134/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter_android.cc.obj
+[135/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\tags.cc.obj
+[136/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter_fuchsia.cc.obj
+[137/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter_linux.cc.obj
+[138/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter_macos.cc.obj
+[139/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_pool.cc.obj
+[140/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_interrupter_win.cc.obj
+[141/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object_id_ring.cc.obj
+[142/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\os_win.cc.obj
+[143/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\stack_frame.cc.obj
+[144/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread.cc.obj
+[145/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_state.cc.obj
+[146/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\profiler_service.cc.obj
+[147/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timeline_android.cc.obj
+[148/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timeline_fuchsia.cc.obj
+[149/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timeline_linux.cc.obj
+[150/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timeline_macos.cc.obj
+[151/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timer.cc.obj
+[152/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\stack_trace.cc.obj
+[153/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\symbols.cc.obj
+[154/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\token.cc.obj
+[155/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\token_position.cc.obj
+[156/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\report.cc.obj
+[157/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\raw_object_fields.cc.obj
+[158/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\virtual_memory.cc.obj
+[159/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\unwinding_records_win.cc.obj
+[160/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\unwinding_records.cc.obj
+[161/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\resolver.cc.obj
+[162/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\virtual_memory_fuchsia.cc.obj
+[163/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\virtual_memory_posix.cc.obj
+[164/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\v8_snapshot_writer.cc.obj
+[165/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\unicode_data.cc.obj
+[166/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\raw_object.cc.obj
+[167/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\virtual_memory_compressed.cc.obj
+[168/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\assert.cc.obj
+[169/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\allocation.cc.obj
+[170/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\floating_point_win.cc.obj
+[171/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\visitor.cc.obj
+[172/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\synchronization_absl.cc.obj
+[173/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\synchronization_posix.cc.obj
+[174/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_stack_resource.cc.obj
+[175/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\message_snapshot.cc.obj
+[176/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\hashmap.cc.obj
+[177/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\synchronization_win.cc.obj
+[178/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\syslog_android.cc.obj
+[179/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\syslog_fuchsia.cc.obj
+[180/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\syslog_linux.cc.obj
+[181/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\syslog_macos.cc.obj
+[182/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\syslog_win.cc.obj
+[183/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\unwinding_records.cc.obj
+[184/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\unicode.cc.obj
+[185/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\zone_text_buffer.cc.obj
+[186/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\unwinding_records_win.cc.obj
+[187/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\tsan_symbolize.cc.obj
+[188/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\text_buffer.cc.obj
+[189/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils_android.cc.obj
+[190/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils_linux.cc.obj
+[191/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils_macos.cc.obj
+[192/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils_fuchsia.cc.obj
+[193/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils.cc.obj
+[194/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\platform\utils_win.cc.obj
+[195/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\simulator_arm64.cc.obj
+[196/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\runtime_entry.cc.obj
+[197/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\virtual_memory_win.cc.obj
+[198/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\gc_shared.cc.obj
+[199/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\freelist.cc.obj
+[200/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\incremental_compactor.cc.obj
+[201/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\thread_registry.cc.obj
+[202/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\heap.cc.obj
+[203/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\sampler.cc.obj
+[204/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\marker.cc.obj
+[205/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\timeline.cc.obj
+[206/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\weak_table.cc.obj
+[207/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\verifier.cc.obj
+[208/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\weak_code.cc.obj
+[209/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_assembler_ir.cc.obj
+[210/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\ffi\native_assets.cc.obj
+[211/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\stub_code.cc.obj
+[212/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\pointer_block.cc.obj
+[213/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\sweeper.cc.obj
+[214/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\compactor.cc.obj
+[215/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\become.cc.obj
+[216/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp.cc.obj
+[217/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\zone.cc.obj
+[218/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\version.cc.obj
+[219/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\unibrow.cc.obj
+[220/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\page.cc.obj
+[221/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\compiler\jit\compiler.cc.obj
+[222/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\compiler\runtime_api.cc.obj
+[223/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\async.cc.obj
+[224/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\concurrent.cc.obj
+[225/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\array.cc.obj
+[226/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\date.cc.obj
+[227/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\bool.cc.obj
+[228/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\errors.cc.obj
+[229/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\double.cc.obj
+[230/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\function.cc.obj
+[231/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_assembler.cc.obj
+[232/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\growable_array.cc.obj
+[233/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\identical.cc.obj
+[234/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\integers.cc.obj
+[235/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\object.cc.obj
+[236/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\native_api_impl.cc.obj
+[237/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\safepoint.cc.obj
+[238/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\stopwatch.cc.obj
+[239/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\regexp.cc.obj
+[240/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\scavenger.cc.obj
+[241/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\profiler.cc.obj
+[242/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\type_testing_stubs.cc.obj
+[243/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\uri.cc.obj
+[244/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\developer.cc.obj
+[245/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\ffi.cc.obj
+[246/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\bignum-dtoa.cc.obj
+[247/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\bignum.cc.obj
+[248/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\timeline.cc.obj
+[249/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\cached-powers.cc.obj
+[250/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\stacktrace.cc.obj
+[251/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\string.cc.obj
+[252/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\fast-dtoa.cc.obj
+[253/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\fixed-dtoa.cc.obj
+[254/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\unicode.cc.obj
+[255/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\strtod.cc.obj
+[256/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\double-to-string.cc.obj
+[257/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\typed_data.cc.obj
+[258/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\math.cc.obj
+[259/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\third_party\double-conversion\src\string-to-double.cc.obj
+[260/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\simd128.cc.obj
+[261/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_ast.cc.obj
+[262/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\heap\pages.cc.obj
+[263/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_assembler_bytecode.cc.obj
+[264/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\vmservice.cc.obj
+[265/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_interpreter.cc.obj
+[266/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\ffi_dynamic_library.cc.obj
+[267/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\lib\isolate.cc.obj
+[268/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\regexp\regexp_parser.cc.obj
+[269/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\dart_api_impl.cc.obj
+[270/271] Building CXX object CMakeFiles\dartvm3.10.7_android_arm64.dir\runtime\vm\object.cc.obj
+[271/271] Linking CXX static library dartvm3.10.7_android_arm64.lib
+-- Install configuration: "Release"
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/lib/dartvm3.10.7_android_arm64.lib
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/engine
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/engine/engine.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/engine/include
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/engine/include/dart_engine.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/analyze_snapshot_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_api_dl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_embedder_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_native_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_tools_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/dart_version.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/internal
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/include/internal/dart_api_dl_impl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/address_sanitizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/allocation.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/assert.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/atomic.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/elf.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/floating_point.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/floating_point_win.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/globals.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/growable_array.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/hashmap.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/leak_sanitizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/list_queue.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/lockers.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/mach_o.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/memory_sanitizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/no_tsan.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/pe.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/priority_queue.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/safe_stack.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/signal_blocker.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/splay-tree-inl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/splay-tree.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/synchronization.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/syslog.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/text_buffer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/threads.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/thread_sanitizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/unaligned.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/undefined_behavior_sanitizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/unicode.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/unwinding_records.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils_android.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils_fuchsia.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils_linux.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils_macos.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/platform/utils_win.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/allocation.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/app_snapshot.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/base64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/benchmark_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bitfield.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bitmap.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bit_set.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bit_vector.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bootstrap.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bootstrap_natives.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bss_relocs.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/bytecode_reader.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/canonical_tables.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/class_finalizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/class_id.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/class_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/closure_functions_cache.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/code_comments.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/code_descriptors.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/code_entry_kind.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/code_observers.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/code_patcher.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/aot
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/aot/aot_call_specializer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/aot/dispatch_table_generator.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/aot/precompiler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/aot/precompiler_tracer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/api
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/api/deopt_id.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/api/print_filter.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/api/type_check_mode.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/asm_intrinsifier.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_base.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_ia32.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/assembler_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/disassembler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/disassembler_kbc.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/assembler/object_pool_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/block_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/block_scheduler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/branch_optimizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/code_statistics.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/compile_type.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/constant_propagator.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/dart_calling_conventions.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/evaluator.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/flow_graph.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/flow_graph_checker.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/flow_graph_compiler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/il.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/il_printer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/il_serializer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/il_test_helper.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/inliner.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/linearscan.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/locations.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/locations_helpers.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/locations_helpers_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/loops.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/parallel_move_resolver.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/range_analysis.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/redundancy_elimination.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/slot.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/backend/type_propagator.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/call_specializer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/cha.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/compiler_pass.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/compiler_state.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/compiler_timings.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/abi.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/callback.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/frame_rebase.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/marshaller.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/native_calling_convention.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/native_location.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/native_type.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/range.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/recognized_method.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/doublex20
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/floatx20
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/int8x10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/mixedx20
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/regress46127
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/regress49460
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/regress_fuchsia105336
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/stradle_last_register
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct128bytesx1
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct12bytesFloatx6
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct16bytesHomogenousx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct16bytesMixedx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct16bytesMixedx10_2
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct16bytesMixedx10_3
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct3bytesx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct8bytesPackedx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct8bytesx1
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/structPacked
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct_floatarray
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct_floatx4
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct_int8array
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct_int8x10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/struct_VeryLargeStruct
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/union16bytesHomogenousx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/union5bytesPackedx10
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_double
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_int
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_less_than_word
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_register_alignment
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_stradle_last_register
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_with_homogenous_struct
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_tests/variadic_with_struct
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/ffi/unit_test_custom_zone.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/base_flow_graph_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/constant_reader.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/flow_graph_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/kernel_binary_flowgraph.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/kernel_fingerprints.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/kernel_to_il.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/kernel_translation_helper.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/prologue_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/frontend/scope_builder.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/graph_intrinsifier.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/intrinsifier.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/jit
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/jit/compiler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/jit/jit_call_specializer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/method_recognizer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/recognized_methods_list.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/relocation.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/runtime_api.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/runtime_offsets_extracted.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/runtime_offsets_list.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/stub_code_compiler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/compiler/write_barrier_elimination.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_base.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_ia32.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_kbc.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/constants_x86.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpuid.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpuinfo.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu_ia32.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/cpu_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dart.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dart_api_impl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dart_api_message.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dart_api_state.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dart_entry.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/datastream.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/debugger.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/debugger_api_impl_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/deferred_objects.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/deopt_instructions.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dispatch_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/double_conversion.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/double_internals.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dwarf.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/dwarf_so_writer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/elf.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/exceptions.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/experimental_features.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/ffi
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/ffi/native_assets.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/ffi_callback_metadata.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/field_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/finalizable_data.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/fixed_cache.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/flags.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/flag_list.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/frame_layout.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/globals.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/growable_array.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/handles.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/handles_impl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/handle_visitor.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/hash.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/hash_map.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/hash_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/become.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/compactor.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/freelist.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/gc_shared.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/heap.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/incremental_compactor.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/marker.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/page.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/pages.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/pointer_block.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/safepoint.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/sampler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/scavenger.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/spaces.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/sweeper.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/verifier.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/weak_code.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/heap/weak_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/image_snapshot.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions_ia32.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/instructions_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/interpreter.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/intrusive_dlist.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/isolate.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/isolate_reload.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/json_stream.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/json_writer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/kernel.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/kernel_binary.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/kernel_isolate.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/kernel_loader.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/line_starts_reader.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/lockers.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/log.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/longjump.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/mach_o.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/megamorphic_cache_table.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/memory_region.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/message.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/message_handler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/message_snapshot.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/metrics.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/microtask_mirror_queues.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_arguments.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_entry.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_entry_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_function.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_message_handler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/native_symbol.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object_graph.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object_graph_copy.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object_id_ring.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object_set.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/object_store.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_absl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_android.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_fuchsia.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_linux.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_macos.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/os_thread_win.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/parser.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/pending_deopts.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/perfetto_utils.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/pointer_tagging.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/port.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/port_set.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/proccpuinfo.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/profiler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/profiler_service.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/program_visitor.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/common
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/common/builtin_clock.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/clock_snapshot.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/interned_data
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/interned_data/interned_data.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/profiling
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/profiling/profile_common.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/profiling/profile_packet.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/trace.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/trace_packet.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event/debug_annotation.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event/process_descriptor.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event/thread_descriptor.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event/track_descriptor.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/protos/perfetto/trace/track_event/track_event.pbzero.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/random.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/raw_object.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/raw_object_fields.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_assembler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_assembler_bytecode.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_assembler_bytecode_inl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_assembler_ir.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_ast.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_bytecodes.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_interpreter.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/regexp_parser.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/unibrow-inl.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/regexp/unibrow.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/report.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/resolver.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/reusable_handles.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/reverse_pc_lookup_cache.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/ring_buffer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/runtime_entry.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/runtime_entry_list.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/scopes.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/scope_timer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/service
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/service.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/service_event.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/service_isolate.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/signal_handler.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator_memory.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/simulator_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/snapshot.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/source_report.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/so_writer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/splay-tree.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_arm.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_arm64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_ia32.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_kbc.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_riscv.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_frame_x64.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stack_trace.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/static_type_exactness_state.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stub_code.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/stub_code_list.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/symbols.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/tagged_pointer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/tags.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_barrier.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_interrupter.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_pool.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_registry.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_stack_resource.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/thread_state.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/timeline.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/timer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/token.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/token_position.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/tsan_symbolize.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/type_testing_stubs.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/unit_test.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/unwinding_records.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/v8_snapshot_writer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/version.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/virtual_memory.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/virtual_memory_compressed.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/visitor.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/zone.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/include/dartvm3.10.7/vm/zone_text_buffer.h
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/lib/cmake/dartvm3.10.7_android_arm64/dartvmTarget.cmake
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/lib/cmake/dartvm3.10.7_android_arm64/dartvmTarget-release.cmake
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/lib/cmake/dartvm3.10.7_android_arm64/dartvm3.10.7_android_arm64Config.cmake
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/dartsdk/v3.10.7/../../packages/lib/cmake/dartvm3.10.7_android_arm64/dartvm3.10.7_android_arm64ConfigVersion.cmake
+-- Configuring done (3.5s)
+-- Generating done (0.2s)
+-- Build files have been written to: C:/Users/Anugrah/AppData/Local/Temp/blutter/build/blutter_dartvm3.10.7_android_arm64
+[1/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\cmake_pch.cxx.obj
+[2/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartStub.cpp.obj
+[3/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartLoader.cpp.obj
+[4/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\Disassembler.cpp.obj
+[5/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\ElfHelper.cpp.obj
+[6/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\Disassembler_arm64.cpp.obj
+[7/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\Util.cpp.obj
+[8/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartThreadInfo.cpp.obj
+[9/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartTypes.cpp.obj
+[10/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartField.cpp.obj
+[11/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\VarValue.cpp.obj
+[12/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartClass.cpp.obj
+[13/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\CodeAnalyzer.cpp.obj
+[14/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartLibrary.cpp.obj
+[15/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartFunction.cpp.obj
+[16/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartApp.cpp.obj
+[17/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\CodeAnalyzer_arm64.cpp.obj
+[18/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\FridaWriter.cpp.obj
+[19/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\il.cpp.obj
+[20/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\DartDumper.cpp.obj
+[21/22] Building CXX object CMakeFiles\blutter_dartvm3.10.7_android_arm64.dir\src\main.cpp.obj
+[22/22] Linking CXX executable blutter_dartvm3.10.7_android_arm64.exe
+-- Install configuration: "Release"
+-- Installing: C:/Users/Anugrah/AppData/Local/Temp/blutter/bin/blutter_dartvm3.10.7_android_arm64.exe
+libapp is loaded at 0x22536aa0000
+Dart heap at 0x22600000000
+Analyzing the application
+Dumping Object Pool
+Generating application assemblies
+Generating Frida script
+Dart version: 3.10.7, Snapshot: 1ce86630892e2dca9a8543fdb8ed8e22, Target: android arm64
+flags: product no-code_comments no-dwarf_stack_traces_mode dedup_instructions no-tsan no-msan no-shared_data arm64 android compressed-pointers

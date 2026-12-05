@@ -1,50 +1,96 @@
 # lebaran
 
-Build and run:
+**Archive / Category:** Arkav9 / Crypto
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav9/ProbsetCTFArkav9-main/warmups/cryptography/lebaran/`
+**Tools needed:** python3, docker (optional)
+
+## 1. Challenge at a glance
+
+A tiny service prints an encrypted flag and then loops, XORing any message you
+send with the same fixed key and printing the result. The key is 16 bytes, so the
+loop is a chosen-plaintext oracle rather than a ciphertext-only problem.
+
+## 2. Files provided
+
+| File | Type | What it is |
+|---|---|---|
+| `challenge.yml` | YAML | metadata |
+| `src/app.py` | Python | service with `flag`, `key`, and the XOR loop |
+| `src/Dockerfile` | Dockerfile | python:3.12-alpine, **no `CMD`** |
+| `dist/` | dir | distributed copy |
+
+## 3. Triage / first look
+
+```bash
+file src/app.py
+sed -n '1,30p' src/app.py
+grep -n "key\|xor\|input" src/app.py
 ```
-docker build -t ctf-lebaran:study .
-docker run --rm -i ctf-lebaran:study python /home/chall/app.py
+
+The source shows `key = "5iapliburlebaran"` and a `while True` loop. Because the
+Dockerfile has no `CMD`, a plain `docker run` exits immediately; the solver runs
+`app.py` directly with the local interpreter.
+
+## 4. Vulnerability analysis
+
+`xor(message, key)` repeats the key to the message length. The service prints
+`xor(inp, key)` for every input. Sending 16 `A` bytes therefore gives
+`oracle[i] = 'A' XOR key[i]`, revealing the whole key in one query. The banner's
+encrypted flag is 61 bytes, so the repeated key decrypts it completely.
+
+## 5. Solution — step by step
+
+```bash
+python3 "auto-solvers/Arkav9/Crypto/lebaran/solve.py"
 ```
-Wait: the Dockerfile has no `CMD`; run its entrypoint explicitly.  The loop is a chosen-plaintext XOR oracle.  Send 16 `A`s, recover the repeating key, decrypt the printed flag.
 
 Real output:
+
+```text
+recovered key: 5iapliburlebaran
+FLAG: ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}
+Enter a message: Correct!
 ```
-Here is the encrypted flag: b't;*1:\x12T...'
-oracle b't( 1-(#43-$# 3 /'
-key b'5iapliburlebaran'
-FLAG ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}
+
+Core logic:
+
+```python
+enc_flag = ast.literal_eval(banner_enc)
+proc.stdin.write("A" * 16 + "\n")
+oracle = ast.literal_eval(proc.stdout.readline().strip())
+key = bytes(b ^ ord("A") for b in oracle)
+flag = bytes(c ^ key[i % 16] for i, c in enumerate(enc_flag)).decode()
 ```
-## Detailed derivation
 
-The service is a simple XOR oracle, but the Dockerfile omits a `CMD`, so a plain
-`docker run` exits immediately.  The image is built from `python:3.12-alpine3.20`,
-copies `app.py`, and switches to an unprivileged user.  Running the container with
-the explicit entrypoint `python /home/chall/app.py` reproduces the intended
-service.  The program prints the encrypted flag and then loops, accepting a message
-and printing its XOR with a fixed repeating key.
+The solver then sends the recovered flag back; `Correct!` confirms the key.
 
-The first attempt used the known flag prefix `ARKAV{` to recover six key bytes.
-That was not enough, because the key is 16 bytes long and repeats.  The important
-step is recognising that the loop is not just an oracle but a chosen-plaintext
-oracle: any message is XORed with the same key and the result is printed.  Sending
-sixteen `A` bytes therefore reveals the entire key directly, since
-`oracle[i] = 'A' XOR key[i]`.  The recovered key was `5iapliburlebaran`.
+## 6. Why it works (the learning)
 
-With the full key, decryption is a one-line operation.  The printed ciphertext is
-61 bytes, the key repeats, and the plaintext is `ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}`.
-The first six bytes recovered from the prefix agree with the first six bytes
-recovered from the oracle, which is a useful consistency check.
+XOR is linear: `(m XOR k) XOR k = m`. With a chosen plaintext of all `A`s, the
+output is the key itself. This is not a cryptanalysis of the cipher but of the
+protocol: the service exposes the encryption of attacker-chosen data under the
+same key used for the flag. The 16-byte key length is visible from
+`assert len(key) == 16`.
 
-The challenge is a good example of the difference between a ciphertext-only
-attack and an oracle attack.  With only the printed ciphertext, the key is
-underdetermined.  With the interactive loop, the same ciphertext becomes fully
-recoverable.  The flag is therefore derived from the service's own output, even
-though the source file contains a literal.  The writeup does not rely on that
-literal.  One practical caveat is that the service has no `CMD`, so the container
-must be started with an explicit command; this is a packaging bug, not a
-cryptographic blocker.  Once started, the attack needs a single connection and
-no brute force.  The result is deterministic and reproducible.
-The build context and entrypoint are the only packaging traps.  The key recovery, the
-oracle request and the decryption are all deterministic, so the result can be
-reproduced from a fresh container.  The service does not rate-limit connections,
-and a single chosen plaintext is enough; this is not a statistical attack.
+## 7. How to solve a similar challenge next time
+
+- Look for a loop that encrypts arbitrary input under the same key as the flag.
+- Choose a plaintext that makes the transform trivial (all zero bytes for XOR,
+  all `A` bytes if zero is filtered).
+- Match the key length from the source and use the full block, not just the
+  known flag prefix.
+- Use the service's own success message as a verification oracle.
+
+## 8. Flag
+
+```text
+ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}
+```
+
+Proof: printed by `auto-solvers/Arkav9/Crypto/lebaran/solve.py` after recovering
+the key from the oracle.
+
+## 9. Reference writeups
+
+- Local archive only; no public writeup used.

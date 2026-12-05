@@ -1,0 +1,25 @@
+INCIDENT REPORT FORM - SCIENCE PARK
+ID: IR-SP-2026-044
+DATE: 2026-01-20
+LOCATION: Bio-Research Lab 3
+
+DESCRIPTION OF EVENT:
+During the routine analysis of Sample #892 (Corrupted Flora), the containment glass cracked spontaneously.
+Researcher A. failed to notice the micro-fracture until the atmospheric alarm triggered.
+Sample #892 released spores into the observation chamber.
+
+IMMEDIATE ACTION TAKEN:
+- Room sealed automatically (Protocol containment-1).
+- Decontamination spray activated.
+- Researcher A. sent to infirmary for Originium Infection screening.
+
+DAMAGE ASSESSMENT:
+- One (1) Reinforced Glass Panel (Type IV).
+- Contamination of Lab 3 equipment.
+- Loss of 4 hours of research time.
+
+RECOMMENDATION:
+- Do not use sonic cleaning devices near the containment glass.
+- Re-evaluate the structural integrity of all holding cells in Sector B.
+
+STATUS: CLOSED

@@ -1,0 +1,16 @@
+[Content_Types].xml 1520
+_rels/.rels 735
+xl/workbook.xml 2309
+xl/_rels/workbook.xml.rels 820
+xl/worksheets/sheet1.xml 1214
+xl/theme/theme1.xml 8721
+xl/styles.xml 1623
+xl/sharedStrings.xml 245
+xl/drawings/drawing1.xml 1686
+xl/media/image1.jpeg 9114
+xl/vbaProject.bin 99840
+xl/worksheets/_rels/sheet1.xml.rels 299
+xl/drawings/_rels/drawing1.xml.rels 293
+docProps/core.xml 621
+docProps/app.xml 785
+docProps/custom.xml 1686

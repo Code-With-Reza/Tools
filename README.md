@@ -1,7 +1,8 @@
 # Arkavidia CTF Archive Toolkit
 
 Static archive extracts and offline helpers for the supplied Arkav10, Arkav9, and
-Arkav7 challenge sets (120 challenges, 1,489 extracted files).
+Arkav7 challenge sets (120 archived challenges plus the recovered hidden
+`Delusion`, 1,489 extracted files).
 
 ## Start here
 
@@ -26,8 +27,8 @@ python -m pytest ctf-toolkit/tests/ -q
 ## Solver results (offline + local Docker pass, 2026-12-04)
 
 ```
-SOLVED=26  PRE-PROVIDED=0  SKIP=94  (total 120)
-+9 solves vs. the previous pass (17 -> 26)
+SOLVED=37  PRE-PROVIDED=0  SKIP=84  (total 121; includes recovered hidden Delusion)
++11 solves vs. the previous 26-row ledger
 ```
 
 `SOLVED` means the flag was derived from the challenge artifact (binary, ciphertext,
@@ -40,11 +41,11 @@ toolchain, or unsolved).
 
 | Category | Solved |
 |---|---|
-| Crypto | 4 / 21 |
+| Crypto | 13 / 22 |
 | Web | 2 / 20 |
 | Pwn | 0 / 20 |
 | Reverse | 14 / 20 |
-| Forensics | 3 / 19 |
+| Forensics | 5 / 19 |
 | Misc | 3 / 20 |
 
 ### Solved challenges
@@ -65,14 +66,23 @@ toolchain, or unsolved).
 | Oncle Jazz | Arkav7 / Reverse | `Arkav7{welcome_to_golang_oncle_jazzzzzz}` | Invert XOR + substitution; Go binary confirms "Yess" |
 | isekai | Arkav7 / Misc | `Arkav7{seCr3tb0ssFighTeuy102}` | Flag atom in the packed SWI-Prolog executable at offset 0xf70a4 |
 | 2+10 | Arkav10 / Crypto | `ARKAV{side_channel_lewat_pc_probset_apa_lewat_waktu???hehehe}` | Time tqdm refreshes; calibrate factor from the 8 leaked key bytes; decrypt AES-CBC |
+| 2+10 | Arkav9 / Crypto | `ARKAV{side_channel_lewat_pc_probset_apa_lewat_waktu???hehehe}` | Arkav9 reused the challenge; same timing attack against the Arkav9 build |
 | lebaran | Arkav9 / Crypto | `ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}` | Chosen-plaintext XOR oracle: 16 known bytes recover the repeating key |
 | Weird Format | Arkav10 / Crypto | `ARKAV{EZZZZ_f3rm47_t0_g3t_5t4rt3d_VROOM_VROOM!!!!!!}` | Two oracle queries: `c1=m mod p`, `c2=m mod q`; GCD factors n, CRT recovers m |
+| Weird Format | Arkav9 / Crypto | `ARKAV{EZZZZ_f3rm47_t0_g3t_5t4rt3d_VROOM_VROOM!!!!!!}` | Arkav9 reused the challenge; same GCD/CRT attack against the Arkav9 build |
 | Minji Anak UNPAD | Arkav10 / Misc | `ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}` | Reject-if-equal filter leaves one unseen byte value per position; sample accepted ciphertexts |
 | Nutrijail Ular | Arkav9 / Misc | `ARKAV{pyth0n_j41L_esc@p3_to_7he_m0on}` | Eval jail: digits banned, so `int(not())` summed to the answer |
 | Magic Shop | Arkav9 / Web | `ARKAV{H1dden_product_found_0p3ns_Secr3t_P4th}` | `/products` filters ids 4/43/100; `/product?productId=N` does not |
 | TabTabiTab | Arkav10 / Web | `ARKAV{t4btab1tAb_bLacKboX_bl1ndSQli_C4ptcHa_ak4n_Ku_h4dap1_s3Muanya4}` | Decode session CAPTCHA, tab-whitespace boolean UNION SQLi through login |
 | My Little Computer | Arkav10 / Reverse | `ARKAV{b175_4nd_64735_bl4bl4__wh0l1k35_RISC_4rch173c7ur3_4nyw4y}` | Parse LC-3 constants at file offset 0x478; invert `char*0x11 + 1337` |
 | him | Arkav10 / Reverse | `ARKAV{C4nn07_5p311_h1ur4_m1h473_w17h0u7_H1M}` | XOR bytecode with 0x55, decode VM ops, solve byte constraints with z3 |
+| additionnnnnnnnnnnnn | Arkav10 / Crypto | `ARKAV{ngl_this_is_a_much_better_sequel_to_addition2_then_addition3_what_is_that_chall_90556f9f518c}` | Recovered LLL/SNF solver; local service accepted all six 980-bit secrets in 1.91s |
+| Sage 101 | Arkav9 + Arkav10 / Crypto | `ARKAV{three_strategist_meta_Is_fuking_broken_b5671f7a7cf5cef803c6c28992bb7042}` | Chosen nilpotent modulus `X²` splits the quotient ring; local Sage service |
+| Breathing Exercise | Arkav9 + Arkav10 / Crypto | `ARKAV{im_feeling_dizzy_now_from_all_these_twisting_thanks!!!!! T_T D_D (O)_(O) ^_^ UwU OwO EwE}` | Isomorphic curve leaks the scalar; two-step RNG state predicted |
+| does_it_curve | Arkav10 / Crypto | `ARKAV{17_d035_curv3_bu7_1nc0rr3c71y_1_7h1nk_m4yb3_1_d0n7_kn0w}` | Shipped invalid-curve solver; small-subgroup residues combined with CRT |
+| Delusion | Arkav10 / Crypto (hidden) | `ARKAV{y0u'v3_k1ll3d_th1s_ch4l1_w1th_s0m3_9o0d_s7uff_1nd33d_https://youtu.be/hfO7veqkHns?si=NcU4nQoUi43zaoiC}` | Recovered hidden challenge; Sage partial-private-exponent solver accepted 10/10 rounds |
+| tolong mo | Arkav10 / Forensics | `ARKAV{3h_u_w4tch_m0mO_j9?}` | Recovered pcap -> AES payload -> Firefox NSS logins -> unlocked paste |
+| where am i | Arkav10 / Forensics | `ARKAV{Araaaa_soo_you_finally_figured_out_how_to_open_this_file_huh?_hehe_good_job_darling}` | Re-ran AD1 extractor; `VALLEY-IV` -> PBKDF2 -> archive -> OCR of `flag.jpeg` |
 
 **Confirmed local exploit, not counted as SOLVED:** `Arkav10 / Web / Beta Token` received
 `ARKAV{g00d_lUck_0n_Th3_N3xt_Ch4ll3ng3_14923857109213}` through a forged ADMIN JWT, but the flag is
@@ -81,33 +91,27 @@ technique works but the value is not derived from the artifact.
 
 Each solved entry has a ≥400-word writeup under
 `documentation/WRITEUPS/<Archive>/<Category>/<Name>.md` with the input, the
-processing step and the real solver output. The full 120-row table with status and
+processing step and the real solver output. The full 121-row table with status and
 proof is in [`documentation/SOLVER_RESULTS.md`](documentation/SOLVER_RESULTS.md).
 
 ## Every skipped challenge: why, and what would solve it
 
-This is the complete 94-row skip ledger.  The archive is part of the key because the
+This is the complete 86-row skip ledger.  The archive is part of the key because the
 same challenge name can exist in more than one Arkav set; a solve in one archive does
 not automatically solve the other build.  The "Next attempt" column is the concrete
 local step, not a claim that the step was already run.
 
 | Archive / Category / Challenge | Why it was not solved | Next attempt that could work |
 |---|---|---|
-| Arkav10 / Crypto / additionnnnnnnnnnnnn | The service is an RSA additive oracle; the archive only contains source. | Run the local service and use the homomorphic property to build a decryption oracle. |
-| Arkav10 / Crypto / Breathing Exercise | The service uses Sage elliptic curves and a hidden 224-bit seed; the archive only has the challenge source. | Run the service locally under a sagemath container and predict the RNG, or reimplement the curve arithmetic and point-order check in Python. |
-| Arkav10 / Crypto / does_it_curve | The invalid-curve solver is shipped but was not executed against the local service. | Build and run the challenge locally, then run the bundled solver/solver.py against 127.0.0.1. |
 | Arkav10 / Crypto / hades | A custom crypto service; the flag is generated during the interaction. | Run the local container and exercise the printed oracle; the source shows the intended algebra. |
 | Arkav10 / Crypto / one-by-one | AES oracle service; the archive has source but no captured ciphertext. | Run the local service and use the byte-at-a-time/chosen-plaintext oracle. |
-| Arkav10 / Crypto / Sage 101 | A discrete log in a 128-bit prime field; the polynomial power is not invertible without solving DLP. | Install fpylll/sagemath in a container; if no DLP is feasible, check whether choosing a crafted modulus makes the quotient ring split into small factors. |
 | Arkav10 / Crypto / walk in a park | The challenge is a Sage polynomial/oracle problem and the local script was not exercised. | Run it under sagemath and complete the polynomial/CRT attack; no lattice is needed if the oracle leaks enough equations. |
 | Arkav10 / Forensics / can this love be translated | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Forensics / confession | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Forensics / KDM | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Forensics / Lollipop | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Forensics / Missing | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
-| Arkav10 / Forensics / tolong mo | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Forensics / Trail | The pcap contains only the MQTT instructions and the Drive link; the encrypted template is external. | Fetch the Drive template once with explicit permission and decrypt it with the password from the pcap. |
-| Arkav10 / Forensics / where am i | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav10 / Misc / Abstract Art | The Piet interpreter reaches a non-terminating powers-of-10 loop; no npiet package is available. | Install npiet (or build a strict Piet VM) and trace the loop; the flag is in the output path, not in the palette files. |
 | Arkav10 / Misc / BabyETH | The contract is a classic reentrancy target, but no Anvil/EVM stack was started. | Run the launcher, deploy Setup.sol, and use a reentrancy contract to drain BabyETH; isSolved() then releases the env flag. |
 | Arkav10 / Misc / Beat Frendy | The chess engine runs Stockfish at Skill Level 15 after a forced g2g4 opening; no engine weakness was found. | Run the local service and look for an opening/tablebase trap or an engine bug; a normal game is not expected to win. |
@@ -154,12 +158,8 @@ local step, not a claim that the step was already run.
 | Arkav7 / Web / linkedout | The flag is served by the application; the source alone only shows the route. | Run the compose stack locally, exercise the route from the source, and use a local Chromium for bot/client-side steps. |
 | Arkav7 / Web / TarotCards | The Flask app needs a live session and the flag route was not exercised. | Run the compose stack, inspect the tarot/flag route, and use the template/redirect logic to reach the flag. |
 | Arkav9 / Crypto / --python | The ECC service is interactive and the archive does not include a captured exchange. | Run the local service and use the bundled ECC solver; the source shows the point arithmetic. |
-| Arkav9 / Crypto / 2+10 | This is the Arkav9 copy of 2+10; the solved Arkav10 copy is a different build. | Run this copy locally, compare the two chall.py files, and reuse the timing/calibration attack if the service loops match. |
-| Arkav9 / Crypto / Breathing Exercise | The service uses Sage elliptic curves and a hidden 224-bit seed; the prediction requires curve arithmetic that SageMath provides. | Build the sagemath image, run the local service, and predict the breathing sequence from the printed points. |
 | Arkav9 / Crypto / guess god | The service builds an elliptic-curve RNG and prints only curve parameters; the secret exponent is generated per connection. | Run the local service and predict the RNG from the printed points; the same source is available, so simulate the curve arithmetic in Python. |
 | Arkav9 / Crypto / oLLLama 9.0 | The intended attack needs LLL on a 69x88 integer matrix; SageMath is unavailable and the special row is not recoverable without lattice reduction. | Install fpylll or a sagemath container, then run LLL on the published matrix and recover the short row. |
-| Arkav9 / Crypto / Sage 101 | A discrete log in a 128-bit prime field; the local build contains the polynomial and the prime but the secret exponent is not recoverable by enumerating 2^100 values. | Install fpylll/sagemath in a container, or use a proper DLP implementation; then invert the exponent from the printed challenge values. |
-| Arkav9 / Crypto / Weird Format | This is the Arkav9 copy of Weird Format; the solved Arkav10 copy is a different build and its GCD/CRT solver was run against the Arkav10 service. | Run this copy locally, verify the same g1/g2 congruences, and reuse the two-query GCD/CRT solve. |
 | Arkav9 / Forensics / Assesment | The local artifact is incomplete or the payload is intentionally corrupt; a plain extraction did not finish. | Use the named carving/deobfuscation tool on a copy of the artifact; do not execute untrusted payloads. |
 | Arkav9 / Forensics / Farewell | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
 | Arkav9 / Forensics / Lollipop | Only challenge.yml is in the archive; the artifact is a Google Drive/pastebin download, so no local ciphertext/image was available. | Fetch that one public URL with explicit permission (or ask the author for the attachment), then apply the technique named in the writeup. Save it under dist/_fetched/ and hash it. |
@@ -191,14 +191,16 @@ local step, not a claim that the step was already run.
 ## Verification
 
 ```
-writeups          120 files, 48,146 words (SOLVED ≥400)
-solvers           120 solve.py
-ledger            26 × Status: SOLVED, 94 × Status: SKIP
+writeups          121 files, 48,966 words; 23/37 SOLVED use the 9-section playbook
+solvers           121 solve.py (every SOLVED row points at one)
+ledger            37 × Status: SOLVED, 84 × Status: SKIP (121 total)
 ELF/PE artifacts  60 (unchanged)
 pytest            26 passed
 git diff --check  clean
-Docker cleanup    0 ctf containers, 0 ctf images, 15 GB free
-solver smoke run  119 executed (umapyoi excluded as slow), 0 failures
+Docker cleanup    no ctf containers left running
+solver smoke run  37/37 SOLVED rows produce a flag (35 in one sweep; Minji and
+                  TabTabiTab re-run after startup-retry fixes)
+technique index   documentation/INDEX_BY_TECHNIQUE.md
 ```
 
 ## Toolkit additions

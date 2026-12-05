@@ -1,0 +1,38 @@
+--- logins.json
+{"nextId":3,"logins":[{"id":1,"hostname":"https://pastebin.com","httpRealm":null,"formSubmitURL":"","usernameField":"","passwordField":"","encryptedUsername":"MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBDhsrw4puNSlUh//GaVTzyCBCC30VsPS82aSXPLAAOhWhTBd6CKPRp4KRzI1mlVKWkwFA==","encryptedPassword":"MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBBujKB+9xeW/C4g8w4pclkVBCCLqn826XMb0qhJybp+8TxwWK4Ul37wodju5fRyZfzI1A==","guid":"{d3af96dd-8ac3-4857-9283-5b71a87bdf7d}","encType":1,"timeCreated":1769500101984,"timeLastUsed":1769500101984,"timePasswordChanged":1769500101984,"timesUsed":1,"syncCounter":2,"everSynced":false,"encryptedUnknownFields":null},{"id":2,"hostname":"https://discord.com","httpRealm":null,"formSubmitURL":"","usernameField":"","passwordField":"","encryptedUsername":"MEMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBDjB55Zu/4363dgVSfn1O2YBBDvPMJ7A7CDj/SbL9FkboC9","encryptedPassword":"MIGDBBD4AAAAAAAAAAAAAAAAAAABMB0GCWCGSAFlAwQBKgQQmocXqDaApwkkN7NGQnKdVQRQ+pgczrIQvJILaDK3gIMnTYHtlzXNMoXODN4OjVH+sUZiRn6rPeAvSfl0Pt+fwDquDFqaNpg0XMHqSYBooXdY6iNgAGoWoy+XUIK54We0DHY=","guid":"{612777a4-49b9-4530-a465-f11e507c5bc9}","encType":1,"timeCreated":1769500299596,"timeLastUsed":1769500299596,"timePasswordChanged":1769500299596,"timesUsed":1,"syncCounter":1,"everSynced":false,"encryptedUnknownFields":"MEMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBBASHNmotKzUSCD39Ds0JNLBBA1fog788DVRUDvT1O0vXql"}],"potentiallyVulnerablePasswords":[],"dismissedBreachAlertsByLoginGUID":{},"version":3}
+--- logins-backup.json
+{"nextId":2,"logins":[{"id":1,"hostname":"https://pastebin.com","httpRealm":null,"formSubmitURL":"","usernameField":"","passwordField":"","encryptedUsername":"MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBDhsrw4puNSlUh//GaVTzyCBCC30VsPS82aSXPLAAOhWhTBd6CKPRp4KRzI1mlVKWkwFA==","encryptedPassword":"MFMEEPgAAAAAAAAAAAAAAAAAAAEwHQYJYIZIAWUDBAEqBBBujKB+9xeW/C4g8w4pclkVBCCLqn826XMb0qhJybp+8TxwWK4Ul37wodju5fRyZfzI1A==","guid":"{d3af96dd-8ac3-4857-9283-5b71a87bdf7d}","encType":1,"timeCreated":1769500101984,"timeLastUsed":1769500101984,"timePasswordChanged":1769500101984,"timesUsed":1,"syncCounter":2,"everSynced":false,"encryptedUnknownFields":null}],"potentiallyVulnerablePasswords":[],"dismissedBreachAlertsByLoginGUID":{},"version":3}
+--- prefs interesting
+user_pref("browser.bookmarks.addedImportButton", true);
+user_pref("browser.bookmarks.restore_default_bookmarks", false);
+user_pref("browser.pageActions.persistedActions", "{\"ids\":[\"bookmark\"],\"idsInUrlbar\":[\"bookmark\"],\"idsInUrlbarPreProton\":[],\"version\":1}");
+user_pref("browser.search.region", "ID");
+user_pref("browser.search.serpEventTelemetryCategorization.regionEnabled", false);
+user_pref("browser.search.totalSearches", 7);
+user_pref("browser.startup.couldRestoreSession.count", 2);
+user_pref("browser.startup.homepage_override.buildID", "20260116091309");
+user_pref("browser.startup.homepage_override.mstone", "147.0.1");
+user_pref("browser.startup.lastColdStartupCheck", 1769500249);
+user_pref("browser.uiCustomization.state", "{\"placements\":{\"widget-overflow-fixed-list\":[],\"unified-extensions-area\":[],\"nav-bar\":[\"back-button\",\"forward-button\",\"stop-reload-button\",\"customizableui-special-spring1\",\"vertical-spacer\",\"urlbar-container\",\"customizableui-special-sp
+user_pref("browser.urlbar.tipShownCount.searchTip_onboard", 4);
+user_pref("extensions.webextensions.uuids", "{\"formautofill@mozilla.org\":\"09a217e9-f372-4f58-952e-c79b4c07ab6d\",\"ipp-activator@mozilla.com\":\"374bfa51-f13c-4e83-83fe-c8d3b46ede0d\",\"pictureinpicture@mozilla.org\":\"07cc21cb-31ae-474a-94da-4f4917ab9129\",\"addons-search-detection@mozilla.com\"
+user_pref("nimbus.syncdefaultsstore.pocketNewtab", "{\"slug\":\"hnt-weather-with-location-selector-non-eu-expansion-asian-language-family\",\"branch\":{\"slug\":\"control\",\"ratio\":1,\"feature\":{\"value\":null,\"enabled\":true,\"featureId\":\"pocketNewtab\"},\"features\":null,\"firefoxLabsTitle\"
+user_pref("nimbus.syncdefaultsstore.pocketNewtab.weatherLocationSearch", true);
+user_pref("services.settings.main.search-categorization.last_check", 1769499967);
+user_pref("services.settings.main.search-config-icons.last_check", 1769499967);
+user_pref("services.settings.main.search-config-overrides-v2.last_check", 1769499967);
+user_pref("services.settings.main.search-config-v2.last_check", 1769499967);
+user_pref("services.settings.main.search-default-override-allowlist.last_check", 1769499967);
+user_pref("services.settings.main.search-telemetry-v2.last_check", 1769499967);
+user_pref("services.settings.main.urlbar-persisted-search-terms.last_check", 1769499967);
+user_pref("toolkit.startup.last_success", 1769500247);
+--- sqlite dbs
+artifacts/firefox/66a99has.default-release\bounce-tracking-protection.sqlite 98304
+artifacts/firefox/66a99has.default-release\domain_to_categories.sqlite 98304
+artifacts/firefox/66a99has.default-release\permissions.sqlite 98304
+artifacts/firefox/66a99has.default-release\protections.sqlite 65536
+artifacts/firefox/66a99has.default-release\storage.sqlite 5632
+artifacts/firefox/66a99has.default-release\webappsstore.sqlite 98304
+artifacts/firefox/66a99has.default-release\cert9.db 229376
+artifacts/firefox/66a99has.default-release\key4.db 294912
+artifacts/firefox/66a99has.default-release\logins.db 327680

@@ -1,33 +1,37 @@
-"""
-Challenge: does_it_curve
-Archive / Category: Arkav10 / Crypto
-Artifacts analyzed: ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:needs-live-instance
+#!/usr/bin/env python3
+"""does_it_curve (Arkav10 / Crypto) — invalid-curve attack, run under Sage.
 
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+The shipped solver leaks the private scalar modulo small subgroup orders and
+combines the residues with CRT.  It imports ``ecc`` from the challenge source, so
+both files are staged in a scratch directory and executed in ``ctf-sage-pwn``.
 """
-from pathlib import Path
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / ".solver"))
+from local_instance import service  # noqa: E402
+
+ROOT = REPO / "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve"
+SRC = ROOT / "src"
+SOLVER = ROOT / "solver/solver.py"
 
 
 def main() -> int:
-    print("Status: SKIP:needs-live-instance")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
-    return 0
+    with service("ctf-does-it-curve-solve", "ctf-does-it-curve:latest", 8455, build=SRC) as port:
+        work = pathlib.Path(tempfile.mkdtemp(prefix="curve-"))
+        shutil.copy(SOLVER, work / "solver.py")
+        shutil.copy(SRC / "ecc.py", work / "ecc.py")
+        r = subprocess.run([
+            "docker", "run", "--rm", "--network", "host", "--user", "root",
+            "-v", f"{work}:/work", "-w", "/work",
+            "ctf-sage-pwn", "sage", "solver.py", "127.0.0.1", str(port),
+        ])
+        shutil.rmtree(work, ignore_errors=True)
+    return r.returncode
 
 
 if __name__ == "__main__":

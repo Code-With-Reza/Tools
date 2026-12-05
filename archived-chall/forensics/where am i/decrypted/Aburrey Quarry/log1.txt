@@ -1,0 +1,18 @@
+[AIC SYSTEM EXPORT - ABURREY QUARRY INVENTORY]
+[UPDATED: 2026-01-25]
+
+ITEM_ID         | DESCRIPTION                | QTY   | LOCATION
+----------------|----------------------------|-------|---------
+HYD-PUMP-X2     | Hydraulic Pump Type X      | 4     | Warehouse B
+FLT-HEPA-09     | Heavy Duty Air Filter      | 25    | Warehouse A
+DRILL-BIT-D     | Diamond Tipped Bit (L)     | 12    | Site A1
+COOLANT-T50     | Industrial Coolant (50L)   | 8     | Warehouse B
+LUBE-SYN-20     | Synthetic Lubricant        | 30    | Warehouse A
+SENS-OPT-IV     | Optical Sensor Array       | 3     | Maintenance
+BAT-CELL-HV     | High Voltage Cell          | 15    | Charging Stn
+GLOVE-HZM-L     | Hazmat Gloves (Large)      | 50    | Locker Room
+MASK-FLT-R      | Respirator Filters         | 100   | Locker Room
+BOOT-SAFE-42    | Safety Boots Size 42       | 5     | Locker Room
+TOOL-SET-M      | Mech. Tool Set (Metric)    | 2     | Site B2
+SCAN-GEO-V2     | Geo-Scanner Handheld       | 4     | Office
+RADIO-UHF-H     | UHF Handheld Radio         | 10    | Office

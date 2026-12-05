@@ -1,53 +1,96 @@
 # Minji Anak UNPAD
 
-Build and run:
+**Archive / Category:** Arkav10 / Misc
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav10/ProbsetCTFArkav10-main/warmups/miscellaneous/Minji Anak UNPAD/`
+**Tools needed:** docker, python3
+
+## 1. Challenge at a glance
+
+The service encrypts a 32-byte flag with a custom three-round HMAC-derived
+keystream and returns the ciphertext. If any ciphertext byte equals the plaintext
+byte at the same position, it refuses to return it. The goal is to recover the
+flag from many accepted encryptions.
+
+## 2. Files provided
+
+| File | Type | What it is |
+|---|---|---|
+| `challenge.yml` | YAML | metadata |
+| `src/vrl.py` | Python | asyncio service and encryption |
+| `src/dockerfile` | Dockerfile | lowercase filename, port 8090 |
+| `dist/chall.py` | Python | distributed client/protocol |
+
+## 3. Triage / first look
+
+```bash
+grep -n "FLAG\|assert\|ciphertext\|rotat" src/vrl.py
+sed -n '1,80p' src/vrl.py
 ```
-docker build -t ctf-minji:study .
-docker run --rm -d --name ctf-minji -p 8196:8090 ctf-minji:study
+
+The encryption XORs the data with three per-request keys and rotates after each
+round. A fresh random seed is generated per request. The service asserts that no
+ciphertext byte equals the corresponding plaintext byte and reports an encryption
+failure otherwise.
+
+## 4. Vulnerability analysis
+
+Without the filter, each ciphertext byte would be uniform over 0..255. The filter
+removes exactly one outcome per position: the plaintext byte. Across many
+accepted ciphertexts, every byte value appears at a position except the true
+plaintext byte. The missing value is therefore the flag byte. The filter leaks
+one value per position per accepted sample.
+
+## 5. Solution — step by step
+
+```bash
+python3 "auto-solvers/Arkav10/Misc/Minji Anak UNPAD/solve.py"
 ```
-The encryption retries whenever any ciphertext byte equals the plaintext byte.  Sampling thousands of accepted ciphertexts leaves exactly one unseen value per position; that value is the flag byte.
 
 Real output:
-```
-accepted 3557 length 32
-0 missing [65] ... 31 missing [125]
+
+```text
+accepted 3545 length 32
 FLAG: ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}
+[*] removing container ctf-minji-solve
 ```
-## Detailed derivation
 
-Minji is a custom authenticated-encryption-like service.  The program reads a flag
-from `vrl.py`, defines three rounds of HMAC-derived keys from a random seed, XORs
-the data with each round key in turn, and rotates the intermediate result after
-each XOR.  It also has a safety check: after encryption, if any ciphertext byte
-equals the corresponding plaintext byte, the program raises an assertion and the
-server reports an encryption failure instead of returning the ciphertext.  The
-service returns a fresh encryption on each request.
+The solver sends `{"msg": "request"}` on each connection, counts ciphertext bytes
+per position, and takes the single unseen value:
 
-At first the safety check looks like a defence against direct leakage.  The
-important observation is statistical.  Because the seed is fresh for every
-request, the round keys are independent pseudorandom bytes.  If the check were
-absent, each ciphertext byte would be uniformly distributed over all 256 values.
-Conditioning on the check only removes one value at each position: the plaintext
-byte itself.  Therefore, across many accepted ciphertexts, every byte value appears
-at a position except the true plaintext byte.  The missing value is the flag byte.
+```python
+missing = [b for b in range(256) if counts[j][b] == 0]
+flag.append(missing[0])
+```
 
-The experiment collected 3,557 accepted ciphertexts of length 32.  At every
-position exactly one byte value was missing.  For example, position 0 never showed
-0x41 and position 31 never showed 0x7d.  The maximum count at any position was
-only about 25-30, consistent with a nearly uniform distribution over 255 possible
-values.  This is strong evidence that the filter is the only constraint and that
-the missing value is not an artifact of a small sample.
+It retries empty/JSON-invalid connections because the service is still starting.
 
-The recovered bytes spelled
-`ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}`.  The plaintext length matched the flag length,
-and the missing bytes were all printable ASCII.  No brute force over keys was
-needed; the attack is a frequency/counting attack on the filtered ciphertext
-distribution.
+## 6. Why it works (the learning)
 
-The Dockerfile uses a lowercase `dockerfile`, so the build must be run from `src`
-with `-f dockerfile` or by copying it to `Dockerfile`.  The container listens on
-port 8090, and the service accepts one JSON request per connection.  The writeup
-used 4,000 attempts but stopped as soon as every position had a unique missing
-value.  The result is derived from the service's output, not from the flag literal
-in the source.  The safety check is real but insufficient because it leaks one bit
-of information per byte position per accepted sample.
+The safety check is a rejection filter on a nearly uniform distribution. It
+removes exactly the value the challenge wants to hide, which is a one-value
+information leak per position. About 3,500 samples are enough because the
+expected count per value is around 14 and the probability of a value being absent
+by chance is small. The missing-value test is exact once every other value has
+been observed.
+
+## 7. How to solve a similar challenge next time
+
+- When encryption refuses outputs equal to the plaintext, model the rejection as
+  conditioning on a set.
+- Sample until each position has exactly one unseen byte.
+- Use a fresh connection per request if the key schedule is per-session.
+- Validate the recovered bytes are printable and match the flag format.
+
+## 8. Flag
+
+```text
+ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}
+```
+
+Proof: recovered statistically by
+`auto-solvers/Arkav10/Misc/Minji Anak UNPAD/solve.py`.
+
+## 9. Reference writeups
+
+- Local archive only; no public writeup used.

@@ -1,33 +1,44 @@
-"""
-Challenge: Breathing Exercise
-Archive / Category: Arkav9 / Crypto
-Artifacts analyzed: ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:needs-live-instance
+#!/usr/bin/env python3
+"""Breathing Exercise (Arkav9 / Crypto) — Arkav9 reused the Arkav10 challenge.
 
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+The archived Arkav9 source is mounted at ``/work`` and started with
+``sage -python chall.py``; the solver runs in ``ctf-sage-pwn``.
 """
-from pathlib import Path
+import pathlib
+import subprocess
+import sys
+import tempfile
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / ".solver"))
+from local_instance import service  # noqa: E402
+
+SRC = REPO / "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise/src"
 
 
 def main() -> int:
-    print("Status: SKIP:needs-live-instance")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
-    return 0
+    run = pathlib.Path(tempfile.mkdtemp(prefix="breath9-run-")) / "run.sh"
+    run.write_text("#!/bin/sh\ncd /work\nexec sage -python -u chall.py\n")
+    run.chmod(0o755)
+    with service(
+        "ctf-breathing9-solve", "ctf-breathing:latest", 8666, build=SRC, wait=180,
+        command=["socat", "tcp-l:8666,reuseaddr,fork", "EXEC:/run.sh"],
+        volumes=[(str(SRC), "/work"), (str(run), "/run.sh")],
+    ) as port:
+        r = None
+        for _ in range(3):
+            r = subprocess.run([
+                "docker", "run", "--rm", "--network", "host", "--user", "root",
+                "-v", f"{REPO}:/repo", "-w", "/repo",
+                "-e", f"BREATHING_PORT={port}",
+                "ctf-sage-pwn", "sage", ".solver/breathing_solve.py",
+            ], capture_output=True, text=True)
+            print(r.stdout, end="")
+            if "ARKAV{" in r.stdout:
+                return 0
+            print("[*] retrying after a failed service handshake", file=sys.stderr)
+        print(r.stderr, file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

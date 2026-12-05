@@ -1,0 +1,24 @@
+ABURREY QUARRY - SHIFT HANDOVER REPORT
+Date: 2026-01-27
+Shift: Night -> Morning
+Supervisor: Operator Chen
+
+1. EQUIPMENT STATUS
+- Excavator Unit 09 is acting up again. The hydraulic pressure on the left arm fluctuates whenever we hit bedrock. Maintenance requested (Ticket #AQ-992).
+- Conveyor Belt B halted twice last night due to sensor dust buildup. Suggest increasing cleaning intervals to every 2 hours instead of 4.
+- Automated Drone Fleet: All units green, except Drone-05 which is still stuck on the ledge near Sector C. Can someone fetch it manually?
+
+2. ORIGINIUM LEVELS
+- Background radiation in Sector A1 is slightly elevated (465 ppm). It's within safety limits, but keep the hazmat filters on active mode.
+- No active Originium shards detected in the sorted pile.
+
+3. INCIDENTS
+- Minor slide in the north wall at 03:00 AM. No injuries, no equipment damage. Just a lot of dust.
+- Operator Mike forgot his ID badge in the canteen again. Someone please remind him.
+
+4. PENDING TASKS FOR MORNING CREW
+- Calibrate the weighbridge sensors.
+- Receive the shipment of coolant for the drills.
+- Check the perimeter fence near the old tunnel entrance (sensor indicated movement, probably just wild beasts).
+
+Glory to Endfield. Stay safe.

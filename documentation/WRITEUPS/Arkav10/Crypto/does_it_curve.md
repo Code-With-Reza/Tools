@@ -1,73 +1,87 @@
 # does_it_curve
 
 **Archive / Category:** Arkav10 / Crypto
-**Status:** SKIP:needs-live-instance
-**Difficulty (from challenge.yml):** 500
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve/`
+**Tools needed:** docker (`ctf-sage-pwn`), SageMath, pwntools
 
-## Challenge Description
+## 1. Challenge at a glance
 
-I’ve always said that math is the highest form of art. I’ve hand crafted this Elliptic Service to be aesthetically pleasing. Does it curve? Oh, it curves beautifully. But art should not be rigid, and no masterpiece should be confined to the limits imposed upon it.  Author: **grwna**
+An ECC service performs scalar multiplication with a secret key and returns a
+shared secret used to derive a keystream. The curve parameters are attacker-
+influenced, which permits an invalid-curve attack.
 
-## Files Provided
+## 2. Files provided
 
-- `challenge.yml`
-- `dist/chall.py`
-- `dist/ecc.py`
-- `solver/solver.py`
-- `src/Dockerfile`
-- `src/chall.py`
-- `src/docker-compose.yml`
-- `src/ecc.py`
-- `src/flag.txt`
-- `src/run.sh`
+| File | Type | What it is |
+|---|---|---|
+| `src/chall.py` | Python | service |
+| `src/ecc.py` | Python | curve arithmetic used by both sides |
+| `src/flag.txt` | text | encrypted flag |
+| `solver/solver.py` | Sage | invalid-curve solver |
 
-## Analysis
-
-The challenge ships 10 top-level artifact(s), including
-`challenge.yml`, `dist/chall.py`, `dist/ecc.py`, `solver/solver.py`, `src/Dockerfile`.
-Triage of `challenge.yml` and the source tree classified it as **needs-live-instance**:
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-
-The challenge is a cryptography task.  The correct method is to read the
-scheme, identify the algebraic weakness (small exponent, reused nonce, low-entropy
-key, bad padding, or an oracle), and write a derivation that operates on the
-attachment.  A solve must show the recovered plaintext and, where possible, a
-re-encryption or signature check.
-
-The offline portion of the work was to read the configuration and source, identify
-the trust boundary or the data flow that carries the flag, and record the exact
-runtime or tool that is missing.  No flag is claimed for this entry because none was
-derived from the artifact in this pass.
-
-## Vulnerability / Weakness
-
-The source exposes the intended weakness, but the flag is only retrievable from the live instance.
-
-For this challenge the practical blocker is needs-live-instance.  A complete solve needs the
-missing capability described above; guessing a flag from metadata would violate the
-ground rule that every SOLVED entry must be derived from the artifact.
-
-## Solution
-
-Offline steps performed:
+## 3. Triage / first look
 
 ```bash
-# inventory + metadata
-sed -n '1,120p' "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve//challenge.yml"
-find "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/does_it_curve/" -maxdepth 3 -type f
+sed -n '1,120p' src/chall.py
+grep -n "EllipticCurve\|order\|scalar_multiplication\|derive_keystream" src/ecc.py
 ```
 
-Outcome: **SKIP:needs-live-instance**.  No solver output contains a flag, and the ledger records
-this entry as SKIP rather than PRE-PROVIDED.
+The service accepts a curve `b` parameter and computes a shared secret. The
+solver repeatedly picks random `b`, factors the curve order, and looks for a
+small prime subgroup.
 
-## Flag
+## 4. Vulnerability analysis
 
-SKIP: needs-live-instance.  No flag was derived from the artifact in this pass.
+The service does not validate that the supplied point/curve is the intended one.
+An attacker can choose a curve with smooth order and a point of small prime order
+`r`. The returned shared secret leaks the private scalar modulo `r`. Repeating
+over many small primes and combining the residues with CRT recovers the full
+scalar, which decrypts the flag keystream.
 
-## Transferable Techniques
+## 5. Solution — step by step
 
-- Read `challenge.yml` first: `connection_info` immediately tells you whether an
-  instance is required.
-- Separate "flag is in the source as author metadata" from "flag is derivable":
-  the former is PRE-PROVIDED, not SOLVED.
-- Record the missing tool explicitly; a later pass can install it and resume.
+```bash
+python3 "auto-solvers/Arkav10/Crypto/does_it_curve/solve.py"
+```
+
+Real output (tail):
+
+```text
+Progress: 138/128 bits
+[*] Calculating CRT for 20 remainders...
+[!] Correct Private Key found: 325170478333298382887270987339676108343
+
+[+] Recovered Flag: ARKAV{17_d035_curv3_bu7_1nc0rr3c71y_1_7h1nk_m4yb3_1_d0n7_kn0w}
+```
+
+The wrapper starts the service on an ephemeral port, stages `solver.py` and
+`ecc.py` in a scratch directory, and runs it under `ctf-sage-pwn` with host
+networking.
+
+## 6. Why it works (the learning)
+
+Scalar multiplication on a curve of order `r` only determines the scalar modulo
+`r`. If the attacker can supply a curve whose order has many small factors, each
+query yields one residue. CRT over enough coprime factors reconstructs the
+scalar. Validation of the curve and point (or using a safe curve) prevents this.
+
+## 7. How to solve a similar challenge next time
+
+- Check whether the service accepts curve parameters or points from the client.
+- Factor candidate curve orders and look for small prime subgroups.
+- Recover one residue per small prime with repeated queries.
+- Combine residues with CRT and verify by decrypting the flag.
+
+## 8. Flag
+
+```text
+ARKAV{17_d035_curv3_bu7_1nc0rr3c71y_1_7h1nk_m4yb3_1_d0n7_kn0w}
+```
+
+Proof: `[+] Recovered Flag` from the shipped solver run by
+`auto-solvers/Arkav10/Crypto/does_it_curve/solve.py`.
+
+## 9. Reference writeups
+
+- Local archive only; the shipped `solver/solver.py` is the reference.

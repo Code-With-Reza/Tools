@@ -1,0 +1,7 @@
+charset: 13579ACEGIKMOQSUWY_acegikmoqsuwy 32
+la=3 lb=3: left keys=5681, rights=32768
+none for 3 3
+la=3 lb=4: left keys=5681, rights=1048576
+none for 3 4
+la=4 lb=4: left keys=47242, rights=1048576
+none for 4 4

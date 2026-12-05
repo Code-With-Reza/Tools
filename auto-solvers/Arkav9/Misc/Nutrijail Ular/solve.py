@@ -1,33 +1,60 @@
-"""
-Challenge: Nutrijail Ular
-Archive / Category: Arkav9 / Misc
-Artifacts analyzed: ctf-archive/Arkav9/ProbsetCTFArkav9-main/warmups/miscellaneous/Nutrijail Ular/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:needs-live-instance
+#!/usr/bin/env python3
+"""Nutrijail Ular (Arkav9 / Misc) — eval jail with a character blocklist.
 
-The challenge is an interactive service or hosted contract.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+Only ``+protein(*)`` survives the filter, so digits are impossible.  Python's
+``int(not())`` evaluates to 1 using allowed characters; summing it n times
+builds the required answer without a single digit.
 """
-from pathlib import Path
+import pathlib
+import re
+import subprocess
+import sys
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav9/ProbsetCTFArkav9-main/warmups/miscellaneous/Nutrijail Ular/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+APP = REPO / "ctf-archive/Arkav9/ProbsetCTFArkav9-main/warmups/miscellaneous/Nutrijail Ular/src/app.py"
+
+
+def read_until(proc, marker: str) -> str:
+    out = ""
+    while not out.endswith(marker):
+        ch = proc.stdout.read(1)
+        if not ch:
+            break
+        out += ch
+    return out
 
 
 def main() -> int:
-    print("Status: SKIP:needs-live-instance")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
-    return 0
+    proc = subprocess.Popen(
+        [sys.executable, str(APP)],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        text=True,
+        bufsize=1,
+    )
+    try:
+        prompt = read_until(proc, "= ")
+        m = re.search(r"What is the result of (\d+) \+ (\d+) =", prompt)
+        if not m:
+            print(prompt)
+            raise RuntimeError("could not read the addition problem")
+        total = int(m.group(1)) + int(m.group(2))
+        print(f"target: {m.group(1)} + {m.group(2)} = {total}")
+
+        payload = "+".join(["int(not())"] * total)
+        proc.stdin.write(payload + "\n")
+        proc.stdin.flush()
+        proc.stdin.close()
+        out = proc.stdout.read()
+        print(out.strip())
+        flag = re.search(r"ARKAV\{[^}]+\}", out)
+        if not flag:
+            raise RuntimeError("service did not print the flag")
+        print("FLAG:", flag.group(0))
+        return 0
+    finally:
+        proc.kill()
 
 
 if __name__ == "__main__":

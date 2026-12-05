@@ -83,7 +83,7 @@ Pass destination capacity into input routines, enforce the bound including the t
 
 ## Per-challenge disposition files
 
-The directory `WRITEUPS/` contains one file per challenge folder (120 total). Those entries record file counts, source-of-truth paths, and PRE-PROVIDED/SKIP status. They are inventory-grade dispositions, not a claim that every challenge has a full vulnerability analysis.
+The directory `WRITEUPS/` contains one file per challenge folder (121 total, including the recovered hidden `Delusion`). Those entries record file counts, source-of-truth paths, and SOLVED/PRE-PROVIDED/SKIP status. They are inventory-grade dispositions; the SOLVED entries include reproduced solver or artifact output.
 
 ## Limits
 

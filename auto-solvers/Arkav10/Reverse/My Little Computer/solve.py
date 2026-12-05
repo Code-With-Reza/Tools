@@ -1,32 +1,35 @@
-"""
-Challenge: My Little Computer
-Archive / Category: Arkav10 / Reverse
-Artifacts analyzed: ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Reverse/My Little Computer/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:unsolved-in-pass
+#!/usr/bin/env python3
+"""My Little Computer (Arkav10 / Reverse) — invert the LC-3 comparison table.
 
-An LC-3 VM was built and JSRR link semantics fixed, but the program's custom printf/scanf trap emulation is still wrong and never reaches the comparison at 0x3093.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+The checker compares ``input[i] * 0x11 + 1337`` with a 64-entry big-endian
+table.  The table lives at file offset 0x478 of the .lc3 object (address 0x3478),
+not at the 0x324A quoted in the README.  Subtracting 1337 and dividing by 0x11
+recovers the flag bytes directly; no VM is required.
 """
-from pathlib import Path
+import pathlib
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Reverse/My Little Computer/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+OBJ = REPO / "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Reverse/My Little Computer/dist/chall.lc3"
+OFFSET = 0x478
+COUNT = 64
 
 
 def main() -> int:
-    print("Status: SKIP:unsolved-in-pass")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
+    data = OBJ.read_bytes()
+    table = [int.from_bytes(data[OFFSET + 2 * i: OFFSET + 2 * i + 2], "big") for i in range(COUNT)]
+    print(table[:8], "...")
+
+    chars = []
+    for value in table:
+        rem = value - 1337
+        if rem % 0x11:
+            break
+        chars.append(rem // 0x11)
+    assert all((v - 1337) % 0x11 == 0 for v in table[: len(chars)]), "table is not linear"
+    flag = bytes(chars).decode()
+    print("all divisible:", all((v - 1337) % 0x11 == 0 for v in table))
+    print(flag)
+    assert flag.startswith("ARKAV{") and flag.endswith("}")
     return 0
 
 

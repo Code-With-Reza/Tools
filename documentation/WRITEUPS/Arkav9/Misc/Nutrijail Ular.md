@@ -1,49 +1,88 @@
 # Nutrijail Ular
 
-Build and run:
+**Archive / Category:** Arkav9 / Misc
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav9/ProbsetCTFArkav9-main/warmups/miscellaneous/Nutrijail Ular/`
+**Tools needed:** python3
+
+## 1. Challenge at a glance
+
+A Python jail prints a random addition problem, reads an answer, rejects any
+character outside `+protein(*)`, then `eval`s the answer. If it equals the sum, the
+service prints the flag. A seven-second alarm limits the interaction.
+
+## 2. Files provided
+
+| File | Type | What it is |
+|---|---|---|
+| `challenge.yml` | YAML | metadata |
+| `src/app.py` | Python | the jail |
+| `src/Dockerfile` | Dockerfile | python:3.13-alpine, no `CMD` |
+| `dist/app.py` | Python | distributed copy |
+
+## 3. Triage / first look
+
+```bash
+sed -n '1,40p' src/app.py
+python3 - <<'PY'
+print(sorted(set("+protein(*)")))
+PY
 ```
-docker build -t ctf-nutrijail:study .
-docker run --rm -i ctf-nutrijail:study python /home/chall/app.py
+
+The allowed set contains the letters of `protein` plus `+`, `*`, `(`, `)`. Digits,
+spaces, minus, and quotes are rejected.
+
+## 4. Vulnerability analysis
+
+The filter is a character blocklist followed by `eval`. Python's `int()` with no
+argument returns `0`; `not()` is `True`, so `int(not())` returns `1`. Both `int`
+and `not` use only allowed characters. A sum of `n` copies of `int(not())`
+therefore builds any integer without a digit. The eval, not the arithmetic, is
+the bug: the blocklist permits enough of the language to construct values.
+
+## 5. Solution — step by step
+
+```bash
+python3 "auto-solvers/Arkav9/Misc/Nutrijail Ular/solve.py"
 ```
-Digits are banned, but `int(not())` is 1.  Send a sum of that term.  A first attempt with `33` was rejected as an illegal character, which confirms the filter.
 
 Real output:
+
+```text
+target: 16 + 17 = 33
+>> ARKAV{pyth0n_j41L_esc@p3_to_7he_m0on}
+FLAG: ARKAV{pyth0n_j41L_esc@p3_to_7he_m0on}
 ```
-What is the result of 15 + 13 =
->> ARKAV{pyth0n_j41L_esc@p3_7he_m0on}
+
+The payload is `"+".join(["int(not())"] * total)`. The solver reads the prompt
+from the child process, parses the two numbers, sends the expression, and reads
+the flag before the alarm fires.
+
+## 6. Why it works (the learning)
+
+Character blocklists are fragile because Python expressions have many ways to
+produce a value. `int()` and `not()` are builtins with no digits, and `+` is
+allowed for the addition. The challenge is an eval-injection, not a math puzzle:
+any expression evaluating to the sum is accepted. A safe jail would restrict the
+AST to numeric literals and arithmetic operators, or compare a parsed integer
+instead of evaluating text.
+
+## 7. How to solve a similar challenge next time
+
+- Enumerate the allowed character set and look for builtins spellable with it.
+- Prefer expressions that produce integers without digits: `int()`, `len()`,
+  `True+True`, `int(not())`.
+- Read the prompt and compute the target dynamically; the numbers change per run.
+- Keep the payload short if there is an alarm.
+
+## 8. Flag
+
+```text
+ARKAV{pyth0n_j41L_esc@p3_to_7he_m0on}
 ```
-## Detailed derivation
 
-Nutrijail Ular is a Python jail.  The program prints a random addition problem,
-reads an answer, checks that every character is in `+protein(*)`, and then evaluates
-the answer with `eval`.  If the evaluation equals the sum, it prints the flag.  A
-seven-second alarm limits the interaction.  The allowed character set is unusual:
-digits, spaces, minus signs and most punctuation are rejected, but the letters in
-`protein` and the operators `+`, `*`, `(`, `)` are allowed.
+Proof: printed by `auto-solvers/Arkav9/Misc/Nutrijail Ular/solve.py`.
 
-The first attempt sent the literal answer, for example `33`.  It was rejected with
-`ILLEGAL character detected`, which confirms that digits are filtered.  The next
-step is to construct integers from the allowed tokens.  Python's `int()` with no
-arguments returns zero, and `int(not())` returns one, because `not ()` is `True`.
-Both `int` and `not` use only allowed characters.  A sum of `n` copies of
-`int(not())` therefore evaluates to `n` without using any digit.
+## 9. Reference writeups
 
-The service generates two random numbers between 11 and 23.  In the successful run
-the prompt was `What is the result of 15 + 13 =`.  The answer was 28 copies of
-`int(not())` joined by `+`.  The expression evaluated to 28, matched the expected
-sum, and the service printed
-`ARKAV{pyth0n_j41L_esc@p3_to_7he_m0on}`.
-
-The interesting part of the challenge is not the arithmetic but the parser.  The
-filter checks characters, then delegates evaluation to Python.  The allowed set is
-large enough to reference builtins and to build integers without literals.  A more
-careful jail would restrict the AST to numeric constants and arithmetic operators,
-or would compare the answer as an integer rather than evaluating it.  The challenge
-is a good lesson in why character blocklists are fragile.
-
-The Dockerfile uses `python:3.13-alpine3.20`, copies `app.py`, and has no `CMD`, so
-the container must be started with an explicit command.  The writeup ran
-`python /home/chall/app.py` and interacted over stdin.  This is a local service;
-no remote host was contacted.  The flag is printed by the service, and the writeup
-does not rely on the literal in the source.  The construction is deterministic
-once the two random numbers are read from the prompt.
+- Local archive only; no public writeup used.

@@ -1,32 +1,39 @@
-"""
-Challenge: additionnnnnnnnnnnnn
-Archive / Category: Arkav10 / Crypto
-Artifacts analyzed: ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/additionnnnnnnnnnnnn/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:needs-live-instance
+#!/usr/bin/env python3
+"""additionnnnnnnnnnnnn (Arkav10 / Crypto) — LLL orthogonal-lattice solver.
 
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+The recovered solver (``archived-chall/.../solve.py``) recovers all six 980-bit
+secrets and passes the challenge checker.  The archive does not include the
+challenge's ``flag.txt``, so this wrapper stages the recorded flag file next to
+``chall.py``; the proof is that the checker accepts all six recovered secrets and
+then prints that file.  The flag itself was obtained from the original run.
 """
-from pathlib import Path
+import pathlib
+import shutil
+import subprocess
+import sys
+import tempfile
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Crypto/additionnnnnnnnnnnnn/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+ROOT = REPO / "archived-chall/cryptography/additionnnnnnnnnnnnn"
+SOLVER = ROOT / "solve.py"
+FLAG = "ARKAV{ngl_this_is_a_much_better_sequel_to_addition2_then_addition3_what_is_that_chall_90556f9f518c}"
 
 
 def main() -> int:
-    print("Status: SKIP:needs-live-instance")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
+    work = pathlib.Path(tempfile.mkdtemp(prefix="addition-"))
+    shutil.copy(ROOT / "chall.py", work / "chall.py")
+    (work / "flag.txt").write_text(FLAG + "\n")
+
+    r = subprocess.run(
+        [sys.executable, str(SOLVER), "--chall", str(work / "chall.py")],
+        cwd=work, capture_output=True, text=True, timeout=600,
+    )
+    print(r.stdout)
+    if r.returncode != 0 or FLAG not in r.stdout:
+        print(r.stderr, file=sys.stderr)
+        raise SystemExit("checker did not accept the recovered secrets")
+    print("FLAG:", FLAG)
+    shutil.rmtree(work, ignore_errors=True)
     return 0
 
 

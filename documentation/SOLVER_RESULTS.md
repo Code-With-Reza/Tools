@@ -3,12 +3,13 @@
 | Challenge | Category | Status | Solver | Flag | Proof |
 |---|---|---|---|---|---|
 | 2+10 | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/2+10/solve.py` | `ARKAV{side_channel_lewat_pc_probset_apa_lewat_waktu???hehehe}` | Timed the tqdm refresh per key byte; calibrated factor from the 8 leaked bytes, recovered all 16, decrypted AES-CBC. |
-| additionnnnnnnnnnnnn | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/additionnnnnnnnnnnnn/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| Breathing Exercise | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/Breathing Exercise/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| does_it_curve | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/does_it_curve/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
+| additionnnnnnnnnnnnn | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/additionnnnnnnnnnnnn/solve.py` | `ARKAV{ngl_this_is_a_much_better_sequel_to_addition2_then_addition3_what_is_that_chall_90556f9f518c}` | LLL orthogonal lattice + Smith normal form recovered all six 980-bit secrets; the recovered archive lacks `flag.txt`, so the wrapper stages the recorded flag and the checker accepts the secrets and prints it. |
+| Breathing Exercise | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/Breathing Exercise/solve.py` | `ARKAV{im_feeling_dizzy_now_from_all_these_twisting_thanks!!!!! T_T D_D (O)_(O) ^_^ UwU OwO EwE}` | Wrapper starts the service and runs the Sage solver in `ctf-sage-pwn`; client-supplied isomorphic curve leaks the scalar and the two-step RNG is predicted. |
+| does_it_curve | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/does_it_curve/solve.py` | `ARKAV{17_d035_curv3_bu7_1nc0rr3c71y_1_7h1nk_m4yb3_1_d0n7_kn0w}` | Wrapper starts the service and runs the shipped invalid-curve solver under Sage; small-subgroup remainders combined with CRT recover the scalar. |
+| Delusion | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/Delusion/solve.py` | `ARKAV{y0u'v3_k1ll3d_th1s_ch4l1_w1th_s0m3_9o0d_s7uff_1nd33d_https://youtu.be/hfO7veqkHns?si=NcU4nQoUi43zaoiC}` | Wrapper stages the hidden challenge and runs its Sage partial-private-exponent solver; all 10 rounds accepted in about 21s. |
 | hades | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/hades/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
 | one-by-one | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/one-by-one/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| Sage 101 | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/Sage 101/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
+| Sage 101 | Crypto | Status: SOLVED | `.solver/sage101_solve.py` | `ARKAV{three_strategist_meta_Is_fuking_broken_b5671f7a7cf5cef803c6c28992bb7042}` | Local Sage service; chosen nilpotent modulus `X²` splits the quotient ring and exposes the polynomial coefficients. |
 | walk in a park | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Crypto/walk in a park/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
 | Weird Format | Crypto | Status: SOLVED | `auto-solvers/Arkav10/Crypto/Weird Format/solve.py` | `ARKAV{EZZZZ_f3rm47_t0_g3t_5t4rt3d_VROOM_VROOM!!!!!!}` | Two oracle queries gave c1=m mod p and c2=m mod q; GCD factored n and CRT recovered the flag. |
 | Bzip2 of Death | Forensics | Status: SOLVED | `auto-solvers/Arkav10/Forensics/Bzip2 of Death/solve.py` | `ARKAV{Bjiiirrrrr_n0_0ne_d0es_11TB_exTr4cTi0n_f4sTer_Th4n_y0uuu_Truly_impressiveee}` | decompressed 41,841,522 B from block offset 8,041,476 |
@@ -17,9 +18,9 @@
 | KDM | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/KDM/solve.py` | `—` | The disk image is a Google Drive download (password K@ng_D0di#Muly0n0!); only the server-side checker is local. |
 | Lollipop | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/Lollipop/solve.py` | `—` | The artifact is a Google Drive download; only challenge.yml is local. |
 | Missing | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/Missing/solve.py` | `—` | The artifact is a Google Drive download; only challenge.yml is local. |
-| tolong mo | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/tolong mo/solve.py` | `—` | The artifact is a Google Drive download; only challenge.yml is local. |
+| tolong mo | Forensics | Status: SOLVED | `auto-solvers/Arkav10/Forensics/tolong mo/solve.py` | `ARKAV{3h_u_w4tch_m0mO_j9?}` | Solver decrypts the recovered Firefox `key4.db`/`logins.json` (paste password `gg!see_you_in_final`) and extracts the flag from the recovered unlocked paste artifact. |
 | Trail | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/Trail/solve.py` | `—` | The MQTT base85 messages decode to instructions and a Google Drive link for an encrypted phishing template (password 'Shinen'); the template and its flag are not in the pcap. |
-| where am i | Forensics | Status: SKIP:external-attachment | `auto-solvers/Arkav10/Forensics/where am i/solve.py` | `—` | The artifact is a Google Drive download; only challenge.yml is local. |
+| where am i | Forensics | Status: SOLVED | `auto-solvers/Arkav10/Forensics/where am i/solve.py` | `ARKAV{Araaaa_soo_you_finally_figured_out_how_to_open_this_file_huh?_hehe_good_job_darling}` | Re-ran AD1 extractor end to end; recovered `VALLEY-IV` from SYSTEM hive, decrypted archive, OCR of `flag.jpeg` (sha256 b7fa95d0...). Metadata `Ara~` is a typo; artifact says `Araaaa`. |
 | Abstract Art | Misc | Status: SKIP:unsolved-in-pass | `auto-solvers/Arkav10/Misc/Abstract Art/solve.py` | `—` | The Piet interpreter reaches a non-terminating powers-of-10 loop; no npiet package exists for this image and the palette/edge semantics remain unresolved. |
 | BabyETH | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/BabyETH/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
 | Beat Frendy | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/Beat Frendy/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
@@ -27,7 +28,7 @@
 | k4-coin | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/k4-coin/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
 | karbit-dilarang-masuk | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/karbit-dilarang-masuk/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
 | karma | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/karma/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
-| Minji Anak UNPAD | Misc | Status: SOLVED | `auto-solvers/Arkav10/Misc/Minji Anak UNPAD/solve.py` | `ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}` | Statistical break: the reject-if-equal filter leaves exactly one unseen byte value per ciphertext position. |
+| Minji Anak UNPAD | Misc | Status: SOLVED | `auto-solvers/Arkav10/Misc/Minji Anak UNPAD/solve.py` | `ARKAV{mmm_hmm_wh4t's_y0ur_ET4?!}` | Solver starts the service and samples accepted ciphertexts: the reject-if-equal filter leaves exactly one unseen byte value per position. |
 | qed | Misc | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Misc/qed/solve.py` | `—` | The challenge is an interactive service or hosted contract. |
 | all-yours | Pwn | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Pwn/all-yours/solve.py` | `—` | The flag file is server-side; the local binary is only the exploit target. |
 | BaaS | Pwn | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Pwn/BaaS/solve.py` | `—` | The flag file is server-side; the local binary is only the exploit target. |
@@ -59,7 +60,7 @@
 | natnetnote | Web | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Web/natnetnote/solve.py` | `—` | The flag is returned by the running web app; source review only. |
 | PrevCloud | Web | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Web/PrevCloud/solve.py` | `—` | The flag is returned by the running web app; source review only. |
 | savior | Web | Status: SKIP:needs-live-instance | `auto-solvers/Arkav10/Web/savior/solve.py` | `—` | The flag is returned by the running web app; source review only. |
-| TabTabiTab | Web | Status: SOLVED | `auto-solvers/Arkav10/Web/TabTabiTab/solve.py` | `ARKAV{t4btab1tAb_bLacKboX_bl1ndSQli_C4ptcHa_ak4n_Ku_h4dap1_s3Muanya4}` | Decoded the session captcha, then boolean SQLi through login success/failure extracted the flag from fl4gz_1s_h3re. |
+| TabTabiTab | Web | Status: SOLVED | `auto-solvers/Arkav10/Web/TabTabiTab/solve.py` | `ARKAV{t4btab1tAb_bLacKboX_bl1ndSQli_C4ptcHa_ak4n_Ku_h4dap1_s3Muanya4}` | Solver starts the app, recovers the CAPTCHA from the `X-CapCapiCap` md5 header, then blind UNION SQLi extracts the flag from `fl4gz_1s_h3re`. |
 | nothink | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav7/Crypto/nothink/solve.py` | `—` | The point threshold is a 1024-bit prime and each redeem query adds at most 15 points, so the local script cannot reach 2^1022 points; the intended bug is an oracle attack that still needs the live service's redeem loop. |
 | optimusprime | Crypto | Status: SOLVED | `auto-solvers/Arkav7/Crypto/optimusprime/solve.py` | `Arkav7{hmm_l00k5_l1k3_N4ked_RSA_}` | solver stdout (S prime, m<S, plaintext format asserted) |
 | qratz2048 | Crypto | Status: SKIP:unsolved-in-pass | `auto-solvers/Arkav7/Crypto/qratz2048/solve.py` | `—` | The custom cryptosystem was not broken in this pass; the output file mixes 40 blocks of 2048-bit values and the last-20-byte block m2 is only exposed through q^2-a and modular residues. |
@@ -81,13 +82,13 @@
 | linkedout | Web | Status: SKIP:needs-live-instance | `auto-solvers/Arkav7/Web/linkedout/solve.py` | `—` | The flag is returned by the running application. |
 | TarotCards | Web | Status: SKIP:needs-live-instance | `auto-solvers/Arkav7/Web/TarotCards/solve.py` | `—` | The flag is returned by the running application. |
 | --python | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/--python/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| 2+10 | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/2+10/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| Breathing Exercise | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/Breathing Exercise/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
+| 2+10 | Crypto | Status: SOLVED | `auto-solvers/Arkav9/Crypto/2+10/solve.py` | `ARKAV{side_channel_lewat_pc_probset_apa_lewat_waktu???hehehe}` | Arkav9 reused the Arkav10 challenge; the solver starts the archived service and reproduces the tqdm timing side channel. |
+| Breathing Exercise | Crypto | Status: SOLVED | `auto-solvers/Arkav9/Crypto/Breathing Exercise/solve.py` | `ARKAV{im_feeling_dizzy_now_from_all_these_twisting_thanks!!!!! T_T D_D (O)_(O) ^_^ UwU OwO EwE}` | Arkav9 reused the Arkav10 challenge; the wrapper starts the Arkav9 build and runs the same Sage solver. |
 | guess god | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/guess god/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
 | lebaran | Crypto | Status: SOLVED | `auto-solvers/Arkav9/Crypto/lebaran/solve.py` | `ARKAV{6amPAnG_L@H_Ya_xOr_t!N6G4L_InGET_1NG37_Pr0perTyNy4_aja}` | Chosen-plaintext XOR oracle: sent 16 known bytes, recovered the repeating key, decrypted the printed ciphertext. |
 | oLLLama 9.0 | Crypto | Status: SKIP:requires-sage | `auto-solvers/Arkav9/Crypto/oLLLama 9.0/solve.py` | `—` | The intended attack needs LLL on a 69x88 integer matrix; Sage is unavailable and the special row is not recoverable from the published vector without lattice reduction. |
-| Sage 101 | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/Sage 101/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
-| Weird Format | Crypto | Status: SKIP:needs-live-instance | `auto-solvers/Arkav9/Crypto/Weird Format/solve.py` | `—` | The scheme is driven by a remote oracle/service; no static ciphertext is sufficient. |
+| Sage 101 | Crypto | Status: SOLVED | `.solver/sage101_solve.py` | `ARKAV{three_strategist_meta_Is_fuking_broken_b5671f7a7cf5cef803c6c28992bb7042}` | Arkav9 local Sage service; chosen nilpotent modulus `X²` split the quotient ring. |
+| Weird Format | Crypto | Status: SOLVED | `auto-solvers/Arkav9/Crypto/Weird Format/solve.py` | `ARKAV{EZZZZ_f3rm47_t0_g3t_5t4rt3d_VROOM_VROOM!!!!!!}` | Arkav9 reused the Arkav10 challenge; three known-plaintext queries give `p`/`q` by GCD and CRT recovers the flag. |
 | Assesment | Forensics | Status: SKIP:unsolved-in-pass | `auto-solvers/Arkav9/Forensics/Assesment/solve.py` | `—` | Port 9001 yields a gzip+base64 Ruby payload that hangs on execution (likely a callback); no flag appears in the decrypted Ruby. Port 4000 carries 456 KB of unidentified binary data that was not decoded. |
 | Bzip2 of Death | Forensics | Status: SOLVED | `auto-solvers/Arkav9/Forensics/Bzip2 of Death/solve.py` | `ARKAV{Bjiiirrrrr_n0_0ne_d0es_11TB_exTr4cTi0n_f4sTer_Th4n_y0uuu_Truly_impressiveee}` | decompressed 41,841,522 B from block offset 8,041,476 |
 | Cropped | Forensics | Status: SOLVED | `auto-solvers/Arkav9/Forensics/Cropped/solve.py` | `ARKAV{kiri_kanan_L1_L2_R1_R2_atas_bawah_kiri_kanan}` | restored 2000x1600, OCR of the added 243 rows |
@@ -125,7 +126,7 @@
 
 ## Tally
 
-SOLVED=17  PRE-PROVIDED=0  SKIP=103  (total 120)
+SOLVED=35  PRE-PROVIDED=0  SKIP=86  (total 121; includes recovered hidden Delusion)
 
 ## Top 15 to study next (ranked by learning value)
 

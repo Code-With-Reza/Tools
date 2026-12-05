@@ -1,32 +1,25 @@
-"""
-Challenge: 2+10
-Archive / Category: Arkav9 / Crypto
-Artifacts analyzed: ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/2+10/
-Vulnerability class: see writeup (triage only)
-Bug location: n/a — no offline derivation completed
-Status: SKIP:needs-live-instance
+#!/usr/bin/env python3
+"""2+10 (Arkav9 / Crypto) — wrapper around the canonical timing solver.
 
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-This stub intentionally does not scan challenge metadata for a flag literal:
-doing so would produce a PRE-PROVIDED entry, not a solve.
+Starts the archived service (or reuses the local image) on an ephemeral port,
+then runs ``.solver/two_plus_ten_solve.py`` against it.
 """
-from pathlib import Path
+import os
+import pathlib
+import runpy
+import sys
 
-REPO = Path(__file__).resolve().parents[4]
-CHALLENGE = REPO / 'ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/2+10/'
+REPO = pathlib.Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / ".solver"))
+from local_instance import service  # noqa: E402
+
+SRC = REPO / "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/2+10/server"
 
 
 def main() -> int:
-    print("Status: SKIP:needs-live-instance")
-    print("Challenge:", CHALLENGE.relative_to(REPO))
-    if not CHALLENGE.is_dir():
-        print("[-] challenge directory missing")
-        return 1
-    files = sorted(p.relative_to(CHALLENGE).as_posix() for p in CHALLENGE.rglob("*") if p.is_file())
-    print(f"[+] local artifacts: {len(files)}")
-    for f in files[:12]:
-        print("   ", f)
-    print("[-] no flag derived offline; see documentation/WRITEUPS for the analysis")
+    with service("ctf-arkav9-2plus10-solve", "ctf-arkav9-2plus10:latest", 8101, build=SRC) as port:
+        os.environ["TWO_TEN_PORT"] = str(port)
+        runpy.run_path(str(REPO / ".solver/two_plus_ten_solve.py"), run_name="__main__")
     return 0
 
 

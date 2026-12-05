@@ -1,71 +1,79 @@
 # Breathing Exercise
 
 **Archive / Category:** Arkav9 / Crypto
-**Status:** SKIP:needs-live-instance
-**Difficulty (from challenge.yml):** 1000
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise/`
+**Tools needed:** docker (`ctf-sage-pwn`), SageMath
 
-## Challenge Description
+## 1. Challenge at a glance
 
-Apparently this prng scheme is backdoored by the NSA? Thankfully i can craft my own version safe from any government shenanigans.  Author: **Etynso**
+The service plays a breathing-volume game driven by an elliptic-curve RNG. Arkav9
+reused the Arkav10 challenge, so the client-supplied isomorphic-curve leak and
+two-step RNG prediction apply unchanged.
 
-## Files Provided
+## 2. Files provided
 
-- `challenge.yml`
-- `dist/chall.py`
-- `src/Dockerfile`
-- `src/chall.py`
-- `src/docker-compose.yml`
-- `src/flag.txt`
-- `src/requirements.txt`
-- `src/run.sh`
+| File | Type | What it is |
+|---|---|---|
+| `src/chall.py` | Sage | service (identical to Arkav10) |
+| `src/flag.txt` | text | flag |
+| `src/run.sh` | shell | socat entrypoint |
+| `dist/chall.py` | Python | distributed copy |
 
-## Analysis
-
-The challenge ships 8 top-level artifact(s), including
-`challenge.yml`, `dist/chall.py`, `src/Dockerfile`, `src/chall.py`, `src/docker-compose.yml`.
-Triage of `challenge.yml` and the source tree classified it as **needs-live-instance**:
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-
-The challenge is a cryptography task.  The correct method is to read the
-scheme, identify the algebraic weakness (small exponent, reused nonce, low-entropy
-key, bad padding, or an oracle), and write a derivation that operates on the
-attachment.  A solve must show the recovered plaintext and, where possible, a
-re-encryption or signature check.
-
-The offline portion of the work was to read the configuration and source, identify
-the trust boundary or the data flow that carries the flag, and record the exact
-runtime or tool that is missing.  No flag is claimed for this entry because none was
-derived from the artifact in this pass.
-
-## Vulnerability / Weakness
-
-The source exposes the intended weakness, but the flag is only retrievable from the live instance.
-
-For this challenge the practical blocker is needs-live-instance.  A complete solve needs the
-missing capability described above; guessing a flag from metadata would violate the
-ground rule that every SOLVED entry must be derived from the artifact.
-
-## Solution
-
-Offline steps performed:
+## 3. Triage / first look
 
 ```bash
-# inventory + metadata
-sed -n '1,120p' "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise//challenge.yml"
-find "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Breathing Exercise/" -maxdepth 3 -type f
+diff src/chall.py ../../Arkav10/ProbsetCTFArkav10-main/warmups/cryptography/Breathing\ Exercise/src/chall.py
+grep -n "EllipticCurve\|isomorph\|seed\|volume" src/chall.py
 ```
 
-Outcome: **SKIP:needs-live-instance**.  No solver output contains a flag, and the ledger records
-this entry as SKIP rather than PRE-PROVIDED.
+No diff: the Arkav9 build is the same challenge.
 
-## Flag
+## 4. Vulnerability analysis
 
-SKIP: needs-live-instance.  No flag was derived from the artifact in this pass.
+Sending an isomorphic curve with `Q = phi(G)` makes the returned x-coordinate
+`u² * x(sG)`. Two misses reveal the high bits of consecutive seeds; a `2^16`
+search recovers the first seed exactly. Every later volume is then predicted by
+two point multiplications.
 
-## Transferable Techniques
+## 5. Solution — step by step
 
-- Read `challenge.yml` first: `connection_info` immediately tells you whether an
-  instance is required.
-- Separate "flag is in the source as author metadata" from "flag is derivable":
-  the former is PRE-PROVIDED, not SOLVED.
-- Record the missing tool explicitly; a later pass can install it and resume.
+```bash
+python3 "auto-solvers/Arkav9/Crypto/Breathing Exercise/solve.py"
+```
+
+Real output (tail):
+
+```text
+That was relaxing right?
+You earned this ARKAV{im_feeling_dizzy_now_from_all_these_twisting_thanks!!!!! T_T D_D (O)_(O) ^_^ UwU OwO EwE}
+```
+
+The wrapper mounts the Arkav9 source at `/work`, starts `sage -python chall.py`
+under socat, and runs the shared solver in `ctf-sage-pwn` with host networking.
+
+## 6. Why it works (the learning)
+
+The isomorphism preserves the group law and gives the attacker a known scalar
+factor on the x-coordinate. Once one seed is known, the generator is the
+recurrence `s2 = x(s1*P)`, `s3 = x(s2*P)`.
+
+## 7. How to solve a similar challenge next time
+
+- Check whether the service accepts curve parameters or points.
+- Use an isomorphic curve to obtain a scaled x-coordinate.
+- Recover high bits from a few misses and brute-force the low 16 bits.
+- Validate against several consecutive volumes.
+
+## 8. Flag
+
+```text
+ARKAV{im_feeling_dizzy_now_from_all_these_twisting_thanks!!!!! T_T D_D (O)_(O) ^_^ UwU OwO EwE}
+```
+
+Proof: printed after the volume loop by
+`auto-solvers/Arkav9/Crypto/Breathing Exercise/solve.py`.
+
+## 9. Reference writeups
+
+- Local archive only. The Arkav10 copy has the same solve.

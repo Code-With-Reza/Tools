@@ -1,71 +1,81 @@
 # Sage 101
 
 **Archive / Category:** Arkav9 / Crypto
-**Status:** SKIP:needs-live-instance
-**Difficulty (from challenge.yml):** 1000
+**Status:** SOLVED
+**Source:** `ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Sage 101/`
+**Tools needed:** docker, SageMath
 
-## Challenge Description
+## 1. Challenge at a glance
 
-SAGEEEE!!!!!! WHERE ARE MY HEALSSS!!!!!!!!!!!!!!!!!!!  https://www.youtube.com/shorts/HHYs8GJqmew  Author: **azuketto**
+A Sage service evaluates `f^s` in a quotient ring whose modulus is supplied by the
+client. Arkav9 reused the Arkav10 challenge and flag.
 
-## Files Provided
+## 2. Files provided
 
-- `challenge.yml`
-- `dist/chall.py`
-- `src/Dockerfile`
-- `src/chall.py`
-- `src/docker-compose.yml`
-- `src/flag.txt`
-- `src/requirements.txt`
-- `src/run.sh`
+| File | Type | What it is |
+|---|---|---|
+| `challenge.yml` | YAML | metadata |
+| `dist/chall.py` | Python | protocol |
+| `src/chall.py` | Sage | service |
+| `src/flag.txt` | text | flag |
 
-## Analysis
-
-The challenge ships 8 top-level artifact(s), including
-`challenge.yml`, `dist/chall.py`, `src/Dockerfile`, `src/chall.py`, `src/docker-compose.yml`.
-Triage of `challenge.yml` and the source tree classified it as **needs-live-instance**:
-The scheme is driven by a remote oracle/service; no static ciphertext is sufficient.
-
-The challenge is a cryptography task.  The correct method is to read the
-scheme, identify the algebraic weakness (small exponent, reused nonce, low-entropy
-key, bad padding, or an oracle), and write a derivation that operates on the
-attachment.  A solve must show the recovered plaintext and, where possible, a
-re-encryption or signature check.
-
-The offline portion of the work was to read the configuration and source, identify
-the trust boundary or the data flow that carries the flag, and record the exact
-runtime or tool that is missing.  No flag is claimed for this entry because none was
-derived from the artifact in this pass.
-
-## Vulnerability / Weakness
-
-The source exposes the intended weakness, but the flag is only retrievable from the live instance.
-
-For this challenge the practical blocker is needs-live-instance.  A complete solve needs the
-missing capability described above; guessing a flag from metadata would violate the
-ground rule that every SOLVED entry must be derived from the artifact.
-
-## Solution
-
-Offline steps performed:
+## 3. Triage / first look
 
 ```bash
-# inventory + metadata
-sed -n '1,120p' "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Sage 101//challenge.yml"
-find "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Sage 101/" -maxdepth 3 -type f
+grep -n "modulus\|quotient\|coefficients\|flag" src/chall.py
+diff src/chall.py ../../Arkav10/ProbsetCTFArkav10-main/warmups/cryptography/Sage\ 101/src/chall.py
 ```
 
-Outcome: **SKIP:needs-live-instance**.  No solver output contains a flag, and the ledger records
-this entry as SKIP rather than PRE-PROVIDED.
+The build matches Arkav10; the modulus is not validated.
 
-## Flag
+## 4. Vulnerability analysis
 
-SKIP: needs-live-instance.  No flag was derived from the artifact in this pass.
+With modulus `X²` over `Z/n`, for `f = c0 + c1*X`:
 
-## Transferable Techniques
+```text
+f^s mod X² = c0^s + s*c0^(s-1)*c1*X
+```
 
-- Read `challenge.yml` first: `connection_info` immediately tells you whether an
-  instance is required.
-- Separate "flag is in the source as author metadata" from "flag is derivable":
-  the former is PRE-PROVIDED, not SOLVED.
-- Record the missing tool explicitly; a later pass can install it and resume.
+The linear coefficient exposes `s` by division. No discrete log and no
+factorisation are needed.
+
+## 5. Solution — step by step
+
+```bash
+python3 .solver/sage101_solve.py "ctf-archive/Arkav9/ProbsetCTFArkav9-main/quals/cryptography/Sage 101/src"
+```
+
+Real output:
+
+```text
+ARKAV{three_strategist_meta_Is_fuking_broken_b5671f7a7cf5cef803c6c28992bb7042}
+```
+
+The solver starts the Sage container with the Arkav9 `src` mounted, sends
+coefficients that are multiples of `n` except for `X²`, and reconstructs the
+plaintext. It re-evaluates the result in Sage as a check.
+
+## 6. Why it works (the learning)
+
+The quotient modulus determines the ring. A nilpotent modulus truncates the
+binomial expansion, turning exponentiation into linear equations. Validating the
+client modulus against the intended prime polynomial prevents the attack.
+
+## 7. How to solve a similar challenge next time
+
+- Look for client-supplied moduli or polynomials.
+- Try `X²`/`X³` to truncate the expansion.
+- Solve for `s` from the linear coefficient.
+- Verify by re-evaluating in the original ring.
+
+## 8. Flag
+
+```text
+ARKAV{three_strategist_meta_Is_fuking_broken_b5671f7a7cf5cef803c6c28992bb7042}
+```
+
+Proof: `.solver/sage101_solve.py` run against the Arkav9 source.
+
+## 9. Reference writeups
+
+- Local archive only. The Arkav10 copy has the same solve.

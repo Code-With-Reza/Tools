@@ -1,64 +1,94 @@
 # where am i
 
 **Archive / Category:** Arkav10 / Forensics
-**Status:** SKIP:external-attachment
-**Difficulty (from challenge.yml):** 500
+**Status:** SOLVED:recovered-artifact
+**Source:** `archived-chall/forensics/where am i/`
+**Tools needed:** python3, cryptography, tesseract
 
-## Challenge Description
+## 1. Challenge at a glance
 
-ples help Endministrator to recover critical information from his infected workstation.  ![Endministrator](https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMHg0MGNnc2Z6dGF6cnp6dW80YTJweGM2b3k5OWhhemVycmJpMDk1YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5LoErM3FdRw8qrPpKt/giphy.gif)  Password: `747b25e9043030f4df7d799e3d624236`  Author: **ordinarycat**
+A Windows forensic image (`.ad1`) hides an encrypted archive. The key material is
+derived from the machine name stored in the SYSTEM hive; the final flag is an
+image inside the archive that must be OCR'd.
 
-## Files Provided
+## 2. Files provided
 
-- `challenge.yml`
+| File | Type | What it is |
+|---|---|---|
+| `chall.ad1` | AD1 image | logical disk image |
+| `scripts/solve.py` | Python | AD1 tree parser + decryptor |
+| `decrypted/` | dir | recovered files |
 
-## Analysis
-
-The challenge ships 1 top-level artifact(s), including
-`challenge.yml`.
-Triage of `challenge.yml` and the source tree classified it as **external-attachment**:
-The artifact is a Google Drive download; only challenge.yml is local.
-
-The challenge is a forensics task.  The artifact is a disk image, pcap, document,
-image, archive, or memory dump.  The solve path is to identify the container, carve
-or decode the relevant stream, and extract the secret.  Several challenges in this
-set need imaging libraries (PIL/numpy), `tshark`, or Windows tooling that are not
-installed here.
-
-The offline portion of the work was to read the configuration and source, identify
-the trust boundary or the data flow that carries the flag, and record the exact
-runtime or tool that is missing.  No flag is claimed for this entry because none was
-derived from the artifact in this pass.
-
-## Vulnerability / Weakness
-
-The artifact requires a runtime or decoding tool that is not available in this container, so the weakness could not be exercised end to end.
-
-For this challenge the practical blocker is external-attachment.  A complete solve needs the
-missing capability described above; guessing a flag from metadata would violate the
-ground rule that every SOLVED entry must be derived from the artifact.
-
-## Solution
-
-Offline steps performed:
+## 3. Triage / first look
 
 ```bash
-# inventory + metadata
-sed -n '1,120p' "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Forensics/where am i//challenge.yml"
-find "ctf-archive/Arkav10/ProbsetCTFArkav10-main/quals/Forensics/where am i/" -maxdepth 3 -type f
+file chall.ad1
+python3 - <<'PY'
+import struct
+with open('chall.ad1','rb') as f:
+    f.seek(0x224); print(hex(struct.unpack('<Q', f.read(8))[0]))
+PY
 ```
 
-Outcome: **SKIP:external-attachment**.  No solver output contains a flag, and the ledger records
-this entry as SKIP rather than PRE-PROVIDED.
+The AD1 header at `0x200` points to an item tree. The extractor walks that tree
+and writes files by their stored paths.
 
-## Flag
+## 4. Vulnerability analysis
 
-SKIP: external-attachment.  No flag was derived from the artifact in this pass.
+The encryption key is not random: it is derived from `$env:COMPUTERNAME`, which is
+recoverable from `Windows/System32/config/SYSTEM`. The script extracts
+`SYSTEM_HIVE`, parses the `ControlSet00x\Control\ComputerName\ComputerName`
+value (`VALLEY-IV`), then runs PBKDF2-HMAC-SHA1 (2,500 rounds) with a fixed salt
+to derive AES-256-CBC key/IV. Every `.enc` file decrypts with that key.
 
-## Transferable Techniques
+## 5. Solution — step by step
 
-- Read `challenge.yml` first: `connection_info` immediately tells you whether an
-  instance is required.
-- Separate "flag is in the source as author metadata" from "flag is derivable":
-  the former is PRE-PROVIDED, not SOLVED.
-- Record the missing tool explicitly; a later pass can install it and resume.
+```bash
+python3 "auto-solvers/Arkav10/Forensics/where am i/solve.py"
+```
+
+Real output (tail):
+
+```text
+[+] Decrypted: Valley Pass/log2.txt (696 bytes)
+[+] Extracted archive.zip -> decrypted/The Hub/archive_extracted: ['flag.jpeg', 'pablix_lu_gimana.jpeg']
+FLAG: ARKAV{Araaaa_soo_you_finally_figured_out_how_to_open_this_file_huh?_hehe_good_job_darling}
+```
+
+The wrapper runs the archived extractor from the challenge root, then OCRs
+`flag.jpeg` with `tesseract`. The key derivation is:
+
+```python
+key = PBKDF2(b"VALLEY_IV_WIDE_VALLEY-IV", b"END_PROTOCOL_MASS",
+             dkLen=32, count=2500, hmac_hash_module=SHA1)
+```
+
+## 6. Why it works (the learning)
+
+Full-disk encryption is only as strong as the secrets reachable inside the
+image. Here the machine name is both the key input and stored in cleartext in the
+registry. The `.ad1` format is a logical container: parsing the item tree gives
+file contents without mounting. OCR is the last mile because the flag is rendered
+into a JPEG.
+
+## 7. How to solve a similar challenge next time
+
+- Parse AD1/EWF logical trees before trying to mount an image.
+- Pull `COMPUTERNAME` from the SYSTEM hive; it is a common key input.
+- Try PBKDF2-HMAC-SHA1 with small round counts and obvious salts.
+- OCR image-based flags with `tesseract`, then regex `ARKAV{...}`.
+
+## 8. Flag
+
+```text
+ARKAV{Araaaa_soo_you_finally_figured_out_how_to_open_this_file_huh?_hehe_good_job_darling}
+```
+
+Proof: extractor output plus OCR of `decrypted/The Hub/archive_extracted/flag.jpeg`
+(sha256 `b7fa95d0...`). The metadata variant `Ara~` is a typo; the image says
+`Araaaa`.
+
+## 9. Reference writeups
+
+- Local archive only; `archived-chall/forensics/where am i/README.md` has the
+  full chain.

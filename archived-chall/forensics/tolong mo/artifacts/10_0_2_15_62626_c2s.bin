@@ -1,6 +1,0 @@
-GET /download HTTP/1.1
-ngrok-skip-browser-warning: true
-User-Agent: Mozilla/5.0 (Windows NT; Windows NT 10.0; en-US) WindowsPowerShell/5.1.19041.6456
-Host: 10.106.151.187:8080
-Connection: Keep-Alive
-
